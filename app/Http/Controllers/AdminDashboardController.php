@@ -40,6 +40,46 @@ class AdminDashboardController extends Controller
     }
 
     /**
+     * Tampilkan halaman Penugasan Dosen
+     */
+    public function lecturerAssignments()
+    {
+        return view('admin.lecturer-assignments.index');
+    }
+
+    /**
+     * Tampilkan halaman KRS & KHS
+     */
+    public function krsKhs()
+    {
+        return view('admin.krs-khs.index');
+    }
+
+    /**
+     * Tampilkan halaman Pengumuman
+     */
+    public function announcements()
+    {
+        return view('admin.announcements.index');
+    }
+
+    /**
+     * Tampilkan halaman Audit Log
+     */
+    public function auditLogs()
+    {
+        return view('admin.audit-logs.index');
+    }
+
+    /**
+     * Tampilkan halaman Pengaturan
+     */
+    public function settings()
+    {
+        return view('admin.settings.index');
+    }
+
+    /**
      * Endpoint API: Statistik dan Ringkasan Aktivitas Dashboard Admin (100% Database)
      */
     public function apiStats()

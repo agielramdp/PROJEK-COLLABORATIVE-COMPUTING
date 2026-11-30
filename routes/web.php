@@ -67,6 +67,21 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     // Jadwal Kuliah & Ujian
     Route::get('/jadwal', [AdminDashboardController::class, 'schedules'])->name('schedules.index');
+
+    // Penugasan Dosen
+    Route::get('/penugasan-dosen', [AdminDashboardController::class, 'lecturerAssignments'])->name('lecturer-assignments.index');
+
+    // KRS & KHS
+    Route::get('/krs-khs', [AdminDashboardController::class, 'krsKhs'])->name('krs-khs.index');
+
+    // Pengumuman
+    Route::get('/pengumuman', [AdminDashboardController::class, 'announcements'])->name('announcements.index');
+
+    // Audit Log
+    Route::get('/audit-log', [AdminDashboardController::class, 'auditLogs'])->name('audit-logs.index');
+
+    // Pengaturan
+    Route::get('/pengaturan', [AdminDashboardController::class, 'settings'])->name('settings.index');
 });
 
 // Admin Route Aliases / Backward Compatibility
