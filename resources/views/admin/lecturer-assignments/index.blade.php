@@ -701,12 +701,29 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
         let assignments = [];
         let currentPage = 1;
         const perPage = 10;
         let searchQuery = '';
         let semesterFilter = '';
         let deleteTargetId = null;
+
+        async function loadAssignments() {
+            try {
+                const res = await fetch('/api/admin/lecturer-assignments', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                const result = await res.json();
+                if (result.success && Array.isArray(result.data)) {
+                    assignments = result.data;
+                }
+            } catch (err) {
+                console.error('Gagal memuat data penugasan dosen:', err);
+            } finally {
+                renderTable();
+            }
+        }
 
         function updateStats() {
             const uniqueLecturers = new Set(assignments.map(a => a.nidn).filter(Boolean));
@@ -836,7 +853,7 @@
             document.getElementById('formModal').classList.add('show');
         }
 
-        function saveAssignment(e) {
+        async function saveAssignment(e) {
             e.preventDefault();
             const editId = document.getElementById('editId').value;
             const payload = {
@@ -848,18 +865,29 @@
                 semester: document.getElementById('inputSemester').value
             };
 
-            if (editId) {
-                const idx = assignments.findIndex(a => a.id === parseInt(editId, 10));
-                if (idx !== -1) assignments[idx] = { ...assignments[idx], ...payload };
-                showToast('Penugasan dosen berhasil diperbarui.', 'success');
-            } else {
-                const newId = assignments.length ? Math.max(...assignments.map(a => a.id)) + 1 : 1;
-                assignments.unshift({ id: newId, ...payload });
-                showToast('Penugasan dosen berhasil ditambahkan.', 'success');
+            try {
+                const url = editId ? `/api/admin/lecturer-assignments/${editId}` : '/api/admin/lecturer-assignments';
+                const method = editId ? 'PUT' : 'POST';
+                const res = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showToast(result.message || 'Penugasan dosen berhasil disimpan.', 'success');
+                    closeModal('formModal');
+                    await loadAssignments();
+                } else {
+                    showToast(result.message || 'Gagal menyimpan penugasan.', 'error');
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan koneksi server.', 'error');
             }
-
-            closeModal('formModal');
-            renderTable();
         }
 
         function openDeleteModal(id) {
@@ -870,13 +898,28 @@
             document.getElementById('deleteModal').classList.add('show');
         }
 
-        function confirmDelete() {
+        async function confirmDelete() {
             if (deleteTargetId !== null) {
-                assignments = assignments.filter(a => a.id !== deleteTargetId);
-                deleteTargetId = null;
-                showToast('Penugasan dosen berhasil dihapus.', 'success');
-                closeModal('deleteModal');
-                renderTable();
+                try {
+                    const res = await fetch(`/api/admin/lecturer-assignments/${deleteTargetId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken
+                        }
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        showToast(result.message || 'Penugasan dosen berhasil dihapus.', 'success');
+                        closeModal('deleteModal');
+                        deleteTargetId = null;
+                        await loadAssignments();
+                    } else {
+                        showToast(result.message || 'Gagal menghapus penugasan.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Terjadi kesalahan koneksi server.', 'error');
+                }
             }
         }
 
@@ -917,8 +960,18 @@
             })[m]);
         }
 
-        function handleLogout() {
-            window.location.href = '{{ route("login") }}';
+        async function handleLogout() {
+            try {
+                await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    }
+                });
+            } finally {
+                window.location.href = '{{ route("login") }}';
+            }
         }
 
         document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -933,7 +986,7 @@
             }
         });
 
-        renderTable();
+        loadAssignments();
     </script>
 </body>
 </html>

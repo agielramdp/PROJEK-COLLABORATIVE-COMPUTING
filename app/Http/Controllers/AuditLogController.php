@@ -52,15 +52,32 @@ class AuditLogController extends Controller
                 $query->whereDate('created_at', '<=', $request->end_date);
             }
 
-            $perPage = (int) $request->input('per_page', 15);
-            if ($perPage < 1) $perPage = 15;
-            if ($perPage > 100) $perPage = 100;
+            $perPage = (int) $request->input('per_page', 50);
+            if ($perPage < 1) $perPage = 50;
+            if ($perPage > 200) $perPage = 200;
 
             $logs = $query->orderBy('created_at', 'desc')->paginate($perPage);
 
+            $transformed = collect($logs->items())->map(function ($l) {
+                $isFailed = stripos($l->action, 'FAIL') !== false || stripos($l->action, 'ERROR') !== false;
+                $createdAt = $l->created_at ? \Carbon\Carbon::parse($l->created_at) : now();
+
+                return [
+                    'id'        => $l->id,
+                    'waktu'     => $createdAt->format('d/m/Y H:i'),
+                    'pengguna'  => $l->user_name ?? 'Sistem',
+                    'peran'     => $l->user_role ?? 'Admin',
+                    'aktivitas' => str_replace('_', ' ', $l->action) . ($l->module ? " ({$l->module})" : ''),
+                    'ip'        => $l->ip_address ?? '127.0.0.1',
+                    'status'    => $isFailed ? 'Gagal' : 'Sukses',
+                    'isToday'   => $createdAt->isToday(),
+                    'raw'       => $l,
+                ];
+            });
+
             return response()->json([
                 'success' => true,
-                'data'    => $logs->items(),
+                'data'    => $transformed,
                 'meta'    => [
                     'current_page' => $logs->currentPage(),
                     'last_page'    => $logs->lastPage(),

@@ -732,12 +732,29 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
         let announcements = [];
         let currentPage = 1;
         const perPage = 10;
         let searchQuery = '';
         let categoryFilter = '';
         let deleteTargetId = null;
+
+        async function loadAnnouncements() {
+            try {
+                const res = await fetch('/api/admin/announcements', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                const result = await res.json();
+                if (result.success && Array.isArray(result.data)) {
+                    announcements = result.data;
+                }
+            } catch (err) {
+                console.error('Gagal memuat pengumuman:', err);
+            } finally {
+                renderTable();
+            }
+        }
 
         function updateStats() {
             document.getElementById('statTotal').textContent = announcements.length.toLocaleString('id-ID');
@@ -888,7 +905,7 @@
             document.getElementById('detailModal').classList.add('show');
         }
 
-        function saveAnnouncement(e) {
+        async function saveAnnouncement(e) {
             e.preventDefault();
             const editId = document.getElementById('editId').value;
             const payload = {
@@ -900,18 +917,29 @@
                 isi: document.getElementById('inputIsi').value.trim()
             };
 
-            if (editId) {
-                const idx = announcements.findIndex(a => a.id === parseInt(editId, 10));
-                if (idx !== -1) announcements[idx] = { ...announcements[idx], ...payload };
-                showToast('Pengumuman berhasil diperbarui.', 'success');
-            } else {
-                const newId = announcements.length ? Math.max(...announcements.map(a => a.id)) + 1 : 1;
-                announcements.unshift({ id: newId, ...payload });
-                showToast('Pengumuman berhasil dibuat.', 'success');
+            try {
+                const url = editId ? `/api/admin/announcements/${editId}` : '/api/admin/announcements';
+                const method = editId ? 'PUT' : 'POST';
+                const res = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showToast(result.message || 'Pengumuman berhasil disimpan.', 'success');
+                    closeModal('formModal');
+                    await loadAnnouncements();
+                } else {
+                    showToast(result.message || 'Gagal menyimpan pengumuman.', 'error');
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan koneksi server.', 'error');
             }
-
-            closeModal('formModal');
-            renderTable();
         }
 
         function openDeleteModal(id) {
@@ -922,13 +950,28 @@
             document.getElementById('deleteModal').classList.add('show');
         }
 
-        function confirmDelete() {
+        async function confirmDelete() {
             if (deleteTargetId !== null) {
-                announcements = announcements.filter(a => a.id !== deleteTargetId);
-                deleteTargetId = null;
-                showToast('Pengumuman berhasil dihapus.', 'success');
-                closeModal('deleteModal');
-                renderTable();
+                try {
+                    const res = await fetch(`/api/admin/announcements/${deleteTargetId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken
+                        }
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        showToast(result.message || 'Pengumuman berhasil dihapus.', 'success');
+                        closeModal('deleteModal');
+                        deleteTargetId = null;
+                        await loadAnnouncements();
+                    } else {
+                        showToast(result.message || 'Gagal menghapus pengumuman.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Terjadi kesalahan koneksi server.', 'error');
+                }
             }
         }
 
@@ -969,8 +1012,18 @@
             })[m]);
         }
 
-        function handleLogout() {
-            window.location.href = '{{ route("login") }}';
+        async function handleLogout() {
+            try {
+                await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    }
+                });
+            } finally {
+                window.location.href = '{{ route("login") }}';
+            }
         }
 
         document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -985,7 +1038,7 @@
             }
         });
 
-        renderTable();
+        loadAnnouncements();
     </script>
 </body>
 </html>

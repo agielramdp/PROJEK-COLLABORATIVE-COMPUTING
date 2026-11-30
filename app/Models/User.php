@@ -26,6 +26,7 @@ class User extends Authenticatable
         'role',
         'google_id',
         'status',
+        'remember_token',
     ];
 
     /**

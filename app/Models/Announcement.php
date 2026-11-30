@@ -14,6 +14,7 @@ class Announcement extends Model
 
     protected $fillable = [
         'title',
+        'category',
         'slug',
         'content',
         'target_role',

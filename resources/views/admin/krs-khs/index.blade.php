@@ -770,6 +770,7 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
         let activeTab = 'krs';
         let krsData = [];
         let khsData = [];
@@ -778,6 +779,23 @@
         let searchQuery = '';
         let semesterFilter = '';
         let deleteTargetId = null;
+
+        async function loadKrsKhs() {
+            try {
+                const res = await fetch('/api/admin/krs-khs', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                const result = await res.json();
+                if (result.success && Array.isArray(result.data)) {
+                    krsData = result.data.filter(r => r.type === 'KRS');
+                    khsData = result.data.filter(r => r.type === 'KHS');
+                }
+            } catch (err) {
+                console.error('Gagal memuat data KRS/KHS:', err);
+            } finally {
+                renderTable();
+            }
+        }
 
         function updateStats() {
             if (activeTab === 'krs') {
@@ -1023,33 +1041,45 @@
             document.getElementById('detailModal').classList.add('show');
         }
 
-        function saveRecord(e) {
+        async function saveRecord(e) {
             e.preventDefault();
             const editId = document.getElementById('editId').value;
-            const list = getActiveList();
+            const type = activeTab.toUpperCase();
             const payload = {
+                type: type,
                 nim: document.getElementById('inputNim').value.trim(),
                 nama: document.getElementById('inputNama').value.trim(),
                 prodi: document.getElementById('inputProdi').value,
                 semester: document.getElementById('inputSemester').value,
                 status: document.getElementById('inputStatus').value,
-                ...(activeTab === 'krs'
+                ...(type === 'KRS'
                     ? { sks: parseInt(document.getElementById('inputSks').value, 10) || 20 }
                     : { ipk: document.getElementById('inputIpk').value.trim() || '3.50 / 3.50' })
             };
 
-            if (editId) {
-                const idx = list.findIndex(r => r.id === parseInt(editId, 10));
-                if (idx !== -1) list[idx] = { ...list[idx], ...payload };
-                showToast(`Data ${activeTab.toUpperCase()} berhasil diperbarui.`, 'success');
-            } else {
-                const newId = list.length ? Math.max(...list.map(r => r.id)) + 1 : 1;
-                list.unshift({ id: newId, ...payload });
-                showToast(`Data ${activeTab.toUpperCase()} berhasil ditambahkan.`, 'success');
+            try {
+                const url = editId ? `/api/admin/krs-khs/${editId}` : '/api/admin/krs-khs';
+                const method = editId ? 'PUT' : 'POST';
+                const res = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showToast(result.message || `Data ${type} berhasil disimpan.`, 'success');
+                    closeModal('formModal');
+                    await loadKrsKhs();
+                } else {
+                    showToast(result.message || `Gagal menyimpan data ${type}.`, 'error');
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan koneksi server.', 'error');
             }
-
-            closeModal('formModal');
-            renderTable();
         }
 
         function openDeleteModal(id) {
@@ -1060,17 +1090,28 @@
             document.getElementById('deleteModal').classList.add('show');
         }
 
-        function confirmDelete() {
+        async function confirmDelete() {
             if (deleteTargetId !== null) {
-                if (activeTab === 'krs') {
-                    krsData = krsData.filter(r => r.id !== deleteTargetId);
-                } else {
-                    khsData = khsData.filter(r => r.id !== deleteTargetId);
+                try {
+                    const res = await fetch(`/api/admin/krs-khs/${deleteTargetId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken
+                        }
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        showToast(result.message || 'Data berhasil dihapus.', 'success');
+                        closeModal('deleteModal');
+                        deleteTargetId = null;
+                        await loadKrsKhs();
+                    } else {
+                        showToast(result.message || 'Gagal menghapus data.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Terjadi kesalahan koneksi server.', 'error');
                 }
-                deleteTargetId = null;
-                showToast(`Data ${activeTab.toUpperCase()} berhasil dihapus.`, 'success');
-                closeModal('deleteModal');
-                renderTable();
             }
         }
 
@@ -1117,8 +1158,18 @@
             })[m]);
         }
 
-        function handleLogout() {
-            window.location.href = '{{ route("login") }}';
+        async function handleLogout() {
+            try {
+                await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    }
+                });
+            } finally {
+                window.location.href = '{{ route("login") }}';
+            }
         }
 
         document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -1133,7 +1184,7 @@
             }
         });
 
-        renderTable();
+        loadKrsKhs();
     </script>
 </body>
 </html>

@@ -606,6 +606,7 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
         let auditLogs = [];
         let currentPage = 1;
         const perPage = 10;
@@ -613,6 +614,22 @@
         let roleFilter = '';
         let timeFilter = '';
         let statusFilter = '';
+
+        async function loadAuditLogs() {
+            try {
+                const res = await fetch('/api/admin/audit-logs?per_page=100', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                const result = await res.json();
+                if (result.success && Array.isArray(result.data)) {
+                    auditLogs = result.data;
+                }
+            } catch (err) {
+                console.error('Gagal memuat audit log:', err);
+            } finally {
+                renderTable();
+            }
+        }
 
         function updateStats() {
             document.getElementById('statTotal').textContent = auditLogs.length.toLocaleString('id-ID');
@@ -758,8 +775,18 @@
             })[m]);
         }
 
-        function handleLogout() {
-            window.location.href = '{{ route("login") }}';
+        async function handleLogout() {
+            try {
+                await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    }
+                });
+            } finally {
+                window.location.href = '{{ route("login") }}';
+            }
         }
 
         document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -774,7 +801,7 @@
             }
         });
 
-        renderTable();
+        loadAuditLogs();
     </script>
 </body>
 </html>

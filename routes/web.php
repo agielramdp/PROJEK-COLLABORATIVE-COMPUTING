@@ -19,11 +19,14 @@ use App\Http\Controllers\ExamScheduleController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\FileUploadController;
 use App\Http\Controllers\GradeLockController;
+use App\Http\Controllers\KrsKhsController;
 use App\Http\Controllers\KrsPeriodController;
+use App\Http\Controllers\LecturerAssignmentController;
 use App\Http\Controllers\MahasiswaDashboardController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\StudentStatusController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -51,10 +54,18 @@ Route::get('/login', function () {
 Route::get('/auth/google/redirect', [AuthController::class, 'googleRedirect'])->name('google.redirect');
 Route::get('/auth/google/callback', [AuthController::class, 'googleCallback'])->name('google.callback');
 
+// Logout GET route
+Route::get('/logout', function (\Illuminate\Http\Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+    return redirect()->route('login');
+})->name('logout');
+
 // ==========================================
 // 2. ADMIN PORTAL (/admin/...)
 // ==========================================
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     // Admin Dashboard
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
@@ -86,55 +97,80 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 // Admin Route Aliases / Backward Compatibility
 Route::get('/admin', function () {
+    if (!Auth::check()) {
+        return redirect()->route('login');
+    }
     return redirect()->route('admin.dashboard');
 });
 Route::get('/dashboard', function () {
-    return redirect()->route('admin.dashboard');
+    if (!Auth::check()) {
+        return redirect()->route('login');
+    }
+    $role = Auth::user()->role;
+    return match ($role) {
+        'Mahasiswa'      => redirect()->route('mahasiswa.dashboard'),
+        'Dosen Pengajar' => redirect()->route('dosen-pengajar.dashboard'),
+        'Dosen Wali'     => redirect()->route('dosen-wali.dashboard'),
+        'Bendahara'      => redirect()->route('bendahara.dashboard'),
+        default          => redirect()->route('admin.dashboard'),
+    };
 })->name('dashboard');
 
 // ==========================================
 // 3. MAHASISWA PORTAL (/mahasiswa/...)
 // ==========================================
-Route::prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+Route::prefix('mahasiswa')->name('mahasiswa.')->middleware('auth')->group(function () {
     // Mahasiswa Dashboard
     Route::get('/dashboard', [MahasiswaDashboardController::class, 'index'])->name('dashboard');
 });
 
 // Mahasiswa Route Aliases / Backward Compatibility
 Route::get('/dashboard-mahasiswa', function () {
+    if (!Auth::check()) {
+        return redirect()->route('login');
+    }
     return redirect()->route('mahasiswa.dashboard');
 })->name('dashboard.mahasiswa');
 
 // ==========================================
 // 4. DOSEN WALI PORTAL (/dosen-wali/...)
 // ==========================================
-Route::prefix('dosen-wali')->name('dosen-wali.')->group(function () {
+Route::prefix('dosen-wali')->name('dosen-wali.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [DosenWaliDashboardController::class, 'index'])->name('dashboard');
 });
 
 Route::get('/dosen-wali', function () {
+    if (!Auth::check()) {
+        return redirect()->route('login');
+    }
     return redirect()->route('dosen-wali.dashboard');
 });
 
 // ==========================================
 // 5. DOSEN PENGAJAR PORTAL (/dosen-pengajar/...)
 // ==========================================
-Route::prefix('dosen-pengajar')->name('dosen-pengajar.')->group(function () {
+Route::prefix('dosen-pengajar')->name('dosen-pengajar.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [DosenPengajarDashboardController::class, 'index'])->name('dashboard');
 });
 
 Route::get('/dosen-pengajar', function () {
+    if (!Auth::check()) {
+        return redirect()->route('login');
+    }
     return redirect()->route('dosen-pengajar.dashboard');
 });
 
 // ==========================================
 // 6. BENDAHARA PORTAL (/bendahara/...)
 // ==========================================
-Route::prefix('bendahara')->name('bendahara.')->group(function () {
+Route::prefix('bendahara')->name('bendahara.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [BendaharaDashboardController::class, 'index'])->name('dashboard');
 });
 
 Route::get('/bendahara', function () {
+    if (!Auth::check()) {
+        return redirect()->route('login');
+    }
     return redirect()->route('bendahara.dashboard');
 });
 
@@ -322,6 +358,20 @@ Route::prefix('api')->group(function () {
         Route::get('/announcements/{id}', [AnnouncementController::class, 'show'])->name('announcements.show');
         Route::put('/announcements/{id}', [AnnouncementController::class, 'update'])->name('announcements.update');
         Route::delete('/announcements/{id}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
+
+        // 26. KRS & KHS Management
+        Route::get('/krs-khs', [KrsKhsController::class, 'index'])->name('krs-khs.index');
+        Route::post('/krs-khs', [KrsKhsController::class, 'store'])->name('krs-khs.store');
+        Route::get('/krs-khs/{id}', [KrsKhsController::class, 'show'])->name('krs-khs.show');
+        Route::put('/krs-khs/{id}', [KrsKhsController::class, 'update'])->name('krs-khs.update');
+        Route::delete('/krs-khs/{id}', [KrsKhsController::class, 'destroy'])->name('krs-khs.destroy');
+
+        // 27. Penugasan Dosen Management
+        Route::get('/lecturer-assignments', [LecturerAssignmentController::class, 'index'])->name('lecturer-assignments.index');
+        Route::post('/lecturer-assignments', [LecturerAssignmentController::class, 'store'])->name('lecturer-assignments.store');
+        Route::get('/lecturer-assignments/{id}', [LecturerAssignmentController::class, 'show'])->name('lecturer-assignments.show');
+        Route::put('/lecturer-assignments/{id}', [LecturerAssignmentController::class, 'update'])->name('lecturer-assignments.update');
+        Route::delete('/lecturer-assignments/{id}', [LecturerAssignmentController::class, 'destroy'])->name('lecturer-assignments.destroy');
     });
 
     // Public / Shared Feeds for User Dashboards (Mahasiswa, Dosen, etc.)

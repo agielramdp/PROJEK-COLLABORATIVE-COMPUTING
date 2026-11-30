@@ -737,6 +737,8 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
         function switchTab(tabKey, btnEl) {
             document.querySelectorAll('.settings-tab-btn').forEach(b => b.classList.remove('active'));
             btnEl.classList.add('active');
@@ -751,12 +753,98 @@
 
         function resetForm() {
             document.getElementById('settingsForm').reset();
+            loadSettings();
             showToast('Perubahan dibatalkan.', 'success');
         }
 
-        function saveSettings(e) {
+        async function loadSettings() {
+            try {
+                const res = await fetch('/api/admin/settings', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                const result = await res.json();
+                if (result.success && result.flat) {
+                    const f = result.flat;
+                    if (f.system_name && document.getElementById('sysName')) document.getElementById('sysName').value = f.system_name;
+                    if (f.institution_name && document.getElementById('instName')) document.getElementById('instName').value = f.institution_name;
+                    if (f.contact_email && document.getElementById('contactEmail')) document.getElementById('contactEmail').value = f.contact_email;
+                    if (f.active_academic_year && document.getElementById('activeYear')) document.getElementById('activeYear').value = f.active_academic_year;
+                    if (f.system_status && document.getElementById('systemStatus')) document.getElementById('systemStatus').value = f.system_status;
+                    if (f.krs_period_dates && document.getElementById('krsPeriod')) document.getElementById('krsPeriod').value = f.krs_period_dates;
+
+                    if (f.allow_grade_submission !== undefined) {
+                        const val = (f.allow_grade_submission === true || f.allow_grade_submission === '1' || f.allow_grade_submission === 1);
+                        if (document.getElementById('swInputNilai')) document.getElementById('swInputNilai').checked = val;
+                        if (document.getElementById('chkInputNilai')) document.getElementById('chkInputNilai').checked = val;
+                    }
+                    if (f.allow_krs_submission !== undefined) {
+                        const val = (f.allow_krs_submission === true || f.allow_krs_submission === '1' || f.allow_krs_submission === 1);
+                        if (document.getElementById('swIsiKrs')) document.getElementById('swIsiKrs').checked = val;
+                        if (document.getElementById('chkIsiKrs')) document.getElementById('chkIsiKrs').checked = val;
+                    }
+                    if (f.send_email_notifications !== undefined) {
+                        const val = (f.send_email_notifications === true || f.send_email_notifications === '1' || f.send_email_notifications === 1);
+                        if (document.getElementById('swEmailNotif')) document.getElementById('swEmailNotif').checked = val;
+                        if (document.getElementById('chkEmailNotif')) document.getElementById('chkEmailNotif').checked = val;
+                    }
+                    if (f.notif_krs !== undefined && document.getElementById('notifKrs')) {
+                        document.getElementById('notifKrs').checked = (f.notif_krs === true || f.notif_krs === '1' || f.notif_krs === 1);
+                    }
+                    if (f.notif_security !== undefined && document.getElementById('notifSecurity')) {
+                        document.getElementById('notifSecurity').checked = (f.notif_security === true || f.notif_security === '1' || f.notif_security === 1);
+                    }
+                    if (f.notif_grade !== undefined && document.getElementById('notifGrade')) {
+                        document.getElementById('notifGrade').checked = (f.notif_grade === true || f.notif_grade === '1' || f.notif_grade === 1);
+                    }
+
+                    if (f.max_sks && document.getElementById('maxSks')) document.getElementById('maxSks').value = f.max_sks;
+                    if (f.min_attendance_percentage && document.getElementById('minAttendance')) document.getElementById('minAttendance').value = f.min_attendance_percentage;
+                }
+            } catch (err) {
+                console.error('Gagal memuat pengaturan:', err);
+            }
+        }
+
+        async function saveSettings(e) {
             e.preventDefault();
-            showToast('Pengaturan siap dikirim ke API backend.', 'success');
+            const payload = {
+                settings: {
+                    system_name: document.getElementById('sysName')?.value || '',
+                    institution_name: document.getElementById('instName')?.value || '',
+                    contact_email: document.getElementById('contactEmail')?.value || '',
+                    active_academic_year: document.getElementById('activeYear')?.value || '',
+                    system_status: document.getElementById('systemStatus')?.value || 'Aktif',
+                    krs_period_dates: document.getElementById('krsPeriod')?.value || '',
+                    allow_grade_submission: document.getElementById('swInputNilai')?.checked ?? true,
+                    allow_krs_submission: document.getElementById('swIsiKrs')?.checked ?? true,
+                    send_email_notifications: document.getElementById('swEmailNotif')?.checked ?? true,
+                    max_sks: parseInt(document.getElementById('maxSks')?.value, 10) || 24,
+                    min_attendance_percentage: parseInt(document.getElementById('minAttendance')?.value, 10) || 75,
+                    notif_krs: document.getElementById('notifKrs')?.checked ?? true,
+                    notif_security: document.getElementById('notifSecurity')?.checked ?? true,
+                    notif_grade: document.getElementById('notifGrade')?.checked ?? true
+                }
+            };
+
+            try {
+                const res = await fetch('/api/admin/settings', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showToast(result.message || 'Pengaturan berhasil diperbarui!', 'success');
+                } else {
+                    showToast(result.message || 'Gagal memperbarui pengaturan.', 'error');
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan koneksi server.', 'error');
+            }
         }
 
         function showToast(msg, type = 'success') {
@@ -768,9 +856,21 @@
             setTimeout(() => el.remove(), 3000);
         }
 
-        function handleLogout() {
-            window.location.href = '{{ route("login") }}';
+        async function handleLogout() {
+            try {
+                await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    }
+                });
+            } finally {
+                window.location.href = '{{ route("login") }}';
+            }
         }
+
+        loadSettings();
     </script>
 </body>
 </html>

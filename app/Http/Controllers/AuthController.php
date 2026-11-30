@@ -341,7 +341,12 @@ class AuthController extends Controller
         Cache::forget($throttleKey);
         Cache::forget($lockoutKey);
 
-        Auth::login($matchedUser, $request->boolean('remember'));
+        try {
+            Auth::login($matchedUser, $request->boolean('remember'));
+        } catch (\Throwable $e) {
+            Log::warning('Auth::login with remember failed: ' . $e->getMessage() . ', falling back to session login.');
+            Auth::login($matchedUser, false);
+        }
 
         Log::info('Login berhasil', [
             'user_id' => $matchedUser->id,

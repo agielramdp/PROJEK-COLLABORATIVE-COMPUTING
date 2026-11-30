@@ -22,6 +22,9 @@ class AnnouncementController extends Controller
         try {
             $query = Announcement::with('author');
 
+            if ($request->filled('category')) {
+                $query->where('category', $request->category);
+            }
             if ($request->filled('target_role') && $request->target_role !== 'Semua') {
                 $query->where('target_role', $request->target_role);
             }
@@ -30,10 +33,32 @@ class AnnouncementController extends Controller
             }
             if ($request->filled('search')) {
                 $search = trim($request->search);
-                $query->where('title', 'LIKE', "%{$search}%");
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'LIKE', "%{$search}%")
+                      ->orWhere('content', 'LIKE', "%{$search}%")
+                      ->orWhere('category', 'LIKE', "%{$search}%");
+                });
             }
 
-            $announcements = $query->orderBy('created_at', 'desc')->get();
+            $announcements = $query->orderBy('created_at', 'desc')->get()->map(function ($item) {
+                return [
+                    'id'           => $item->id,
+                    'judul'        => $item->title,
+                    'title'        => $item->title,
+                    'tanggal'      => $item->published_at ? $item->published_at->format('Y-m-d') : ($item->created_at ? $item->created_at->format('Y-m-d') : date('Y-m-d')),
+                    'kategori'     => $item->category ?? 'Akademik',
+                    'category'     => $item->category ?? 'Akademik',
+                    'target'       => $item->target_role,
+                    'target_role'  => $item->target_role,
+                    'status'       => $item->is_published ? 'Aktif' : 'Draft',
+                    'is_published' => (bool)$item->is_published,
+                    'priority'     => $item->priority,
+                    'isi'          => $item->content,
+                    'content'      => $item->content,
+                    'author'       => $item->author ? $item->author->name : 'Admin',
+                    'created_at'   => $item->created_at,
+                ];
+            });
 
             return response()->json([
                 'success' => true,
@@ -75,38 +100,40 @@ class AnnouncementController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'title'           => 'required|string|max:200',
-            'content'         => 'required|string',
-            'target_role'     => 'required|in:Semua,Mahasiswa,Dosen Pengajar,Dosen Wali,Bendahara,Admin',
-            'priority'        => 'required|in:Biasa,Penting,Mendesak',
-            'is_published'    => 'nullable|boolean',
-            'published_at'    => 'nullable|date',
-            'expires_at'      => 'nullable|date|after_or_equal:published_at',
-            'attachment_path' => 'nullable|string|max:255',
-        ], [
-            'title.required'       => 'Judul pengumuman wajib diisi.',
-            'content.required'     => 'Isi konten pengumuman wajib diisi.',
-            'target_role.required' => 'Sasaran role pengumuman wajib dipilih.',
-            'priority.required'    => 'Prioritas pengumuman wajib dipilih (Biasa, Penting, Mendesak).',
-        ]);
+        // Support frontend field names
+        $title = $request->input('title', $request->input('judul'));
+        $content = $request->input('content', $request->input('isi', '-'));
+        $targetRole = $request->input('target_role', $request->input('target', 'Semua'));
+        $category = $request->input('category', $request->input('kategori', 'Akademik'));
+        $priority = $request->input('priority', 'Biasa');
 
-        if ($validator->fails()) {
-            return response()->json(['success' => false, 'message' => $validator->errors()->first(), 'errors' => $validator->errors()], 422);
+        // Status mapping
+        $isPublished = true;
+        if ($request->has('is_published')) {
+            $isPublished = $request->boolean('is_published');
+        } elseif ($request->has('status')) {
+            $isPublished = ($request->input('status') === 'Aktif');
+        }
+
+        $publishedAt = $request->input('published_at', $request->input('tanggal'));
+
+        if (empty($title)) {
+            return response()->json(['success' => false, 'message' => 'Judul pengumuman wajib diisi.'], 422);
         }
 
         try {
             $user = Auth::user();
 
             $announcement = Announcement::create([
-                'title'           => trim($request->title),
-                'slug'            => Str::slug($request->title) . '-' . time(),
-                'content'         => $request->content,
-                'target_role'     => $request->target_role,
-                'priority'        => $request->priority,
+                'title'           => trim($title),
+                'category'        => $category,
+                'slug'            => Str::slug($title) . '-' . time(),
+                'content'         => $content ?: '-',
+                'target_role'     => in_array($targetRole, ['Semua', 'Mahasiswa', 'Dosen Pengajar', 'Dosen Wali', 'Bendahara', 'Admin']) ? $targetRole : 'Semua',
+                'priority'        => in_array($priority, ['Biasa', 'Penting', 'Mendesak']) ? $priority : 'Biasa',
                 'author_id'       => $user ? $user->id : null,
-                'is_published'    => $request->boolean('is_published', true),
-                'published_at'    => $request->published_at ? Carbon::parse($request->published_at) : now(),
+                'is_published'    => $isPublished,
+                'published_at'    => $publishedAt ? Carbon::parse($publishedAt) : now(),
                 'expires_at'      => $request->expires_at ? Carbon::parse($request->expires_at) : null,
                 'attachment_path' => $request->attachment_path,
             ]);
@@ -155,23 +182,39 @@ class AnnouncementController extends Controller
             return response()->json(['success' => false, 'message' => 'Pengumuman tidak ditemukan.'], 404);
         }
 
-        $validator = Validator::make($request->all(), [
-            'title'           => 'required|string|max:200',
-            'content'         => 'required|string',
-            'target_role'     => 'required|in:Semua,Mahasiswa,Dosen Pengajar,Dosen Wali,Bendahara,Admin',
-            'priority'        => 'required|in:Biasa,Penting,Mendesak',
-            'is_published'    => 'nullable|boolean',
-            'published_at'    => 'nullable|date',
-            'expires_at'      => 'nullable|date|after_or_equal:published_at',
-            'attachment_path' => 'nullable|string|max:255',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json(['success' => false, 'message' => $validator->errors()->first(), 'errors' => $validator->errors()], 422);
-        }
-
         try {
-            $announcement->update($request->all());
+            $data = [];
+            if ($request->filled('title') || $request->filled('judul')) {
+                $data['title'] = $request->input('title', $request->input('judul'));
+            }
+            if ($request->filled('category') || $request->filled('kategori')) {
+                $data['category'] = $request->input('category', $request->input('kategori'));
+            }
+            if ($request->filled('content') || $request->filled('isi')) {
+                $data['content'] = $request->input('content', $request->input('isi'));
+            }
+            if ($request->filled('target_role') || $request->filled('target')) {
+                $targetRole = $request->input('target_role', $request->input('target'));
+                if (in_array($targetRole, ['Semua', 'Mahasiswa', 'Dosen Pengajar', 'Dosen Wali', 'Bendahara', 'Admin'])) {
+                    $data['target_role'] = $targetRole;
+                }
+            }
+            if ($request->filled('priority')) {
+                $data['priority'] = $request->input('priority');
+            }
+            if ($request->has('is_published')) {
+                $data['is_published'] = $request->boolean('is_published');
+            } elseif ($request->has('status')) {
+                $data['is_published'] = ($request->input('status') === 'Aktif');
+            }
+            if ($request->filled('published_at') || $request->filled('tanggal')) {
+                $data['published_at'] = Carbon::parse($request->input('published_at', $request->input('tanggal')));
+            }
+            if ($request->filled('attachment_path')) {
+                $data['attachment_path'] = $request->input('attachment_path');
+            }
+
+            $announcement->update($data);
 
             AuditLogger::log('UPDATE_ANNOUNCEMENT', 'Announcements', ['title' => $announcement->title], $announcement->id);
 

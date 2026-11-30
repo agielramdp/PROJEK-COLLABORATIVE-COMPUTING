@@ -17,11 +17,16 @@ class AcademicSettingController extends Controller
     public function index()
     {
         try {
-            $settings = AcademicSetting::all()->groupBy('group');
+            $all = AcademicSetting::all();
+            $flat = [];
+            foreach ($all as $item) {
+                $flat[$item->key] = AcademicSetting::getVal($item->key);
+            }
 
             return response()->json([
                 'success' => true,
-                'data'    => $settings,
+                'data'    => $all->groupBy('group'),
+                'flat'    => $flat,
             ]);
         } catch (Throwable $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
@@ -57,20 +62,17 @@ class AcademicSettingController extends Controller
      */
     public function update(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'settings'   => 'required|array',
-            'settings.*' => 'nullable',
-        ], [
-            'settings.required' => 'Data pengaturan wajib dikirimkan dalam format pasangan key-value.',
-        ]);
+        $payload = $request->has('settings') && is_array($request->input('settings'))
+            ? $request->input('settings')
+            : $request->except(['_token', '_method']);
 
-        if ($validator->fails()) {
-            return response()->json(['success' => false, 'message' => $validator->errors()->first()], 422);
+        if (empty($payload)) {
+            return response()->json(['success' => false, 'message' => 'Data pengaturan tidak boleh kosong.'], 422);
         }
 
         try {
             $updated = [];
-            foreach ($request->settings as $key => $value) {
+            foreach ($payload as $key => $value) {
                 $setting = AcademicSetting::where('key', $key)->first();
                 if ($setting) {
                     $setting->value = is_array($value) ? json_encode($value) : (string) $value;
