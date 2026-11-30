@@ -21,7 +21,7 @@ return new class extends Migration
                 $table->string('kelas', 50);
                 $table->integer('sks')->default(3);
                 $table->string('semester', 50)->default('Ganjil 2024/2025');
-                $table->unsignedInteger('lecturer_id')->nullable();
+                $table->unsignedBigInteger('lecturer_id')->nullable();
                 $table->timestamps();
 
                 $table->foreign('lecturer_id')->references('id')->on('users')->onDelete('set null');

@@ -62,7 +62,7 @@ return new class extends Migration
 
         if (! Schema::hasTable('user_roles')) {
             Schema::create('user_roles', function (Blueprint $table) {
-                $table->unsignedInteger('user_id');
+                $table->unsignedBigInteger('user_id');
                 $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
                 $table->foreignId('role_id')->constrained()->cascadeOnDelete();
                 $table->primary(['user_id', 'role_id']);
@@ -72,7 +72,7 @@ return new class extends Migration
         if (! Schema::hasTable('lecturers')) {
             Schema::create('lecturers', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('user_id')->nullable()->unique();
+                $table->unsignedBigInteger('user_id')->nullable()->unique();
                 $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
                 $table->foreignId('study_program_id')->nullable()->constrained()->restrictOnDelete();
                 $table->foreignId('faculty_id')->nullable()->constrained()->restrictOnDelete();
@@ -89,7 +89,7 @@ return new class extends Migration
         if (! Schema::hasTable('students')) {
             Schema::create('students', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('user_id')->nullable()->unique();
+                $table->unsignedBigInteger('user_id')->nullable()->unique();
                 $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
                 $table->foreignId('study_program_id')->constrained()->restrictOnDelete();
                 $table->foreignId('academic_year_id')->nullable()->constrained()->restrictOnDelete();
@@ -157,7 +157,7 @@ return new class extends Migration
         if (! Schema::hasTable('audit_logs')) {
             Schema::create('audit_logs', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('user_id')->nullable();
+                $table->unsignedBigInteger('user_id')->nullable();
                 $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
                 $table->string('activity_type', 50);
                 $table->string('entity_name', 100);
@@ -175,7 +175,7 @@ return new class extends Migration
         if (! Schema::hasTable('import_logs')) {
             Schema::create('import_logs', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('user_id')->nullable();
+                $table->unsignedBigInteger('user_id')->nullable();
                 $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
                 $table->string('file_name', 255);
                 $table->unsignedInteger('successful_rows')->default(0);

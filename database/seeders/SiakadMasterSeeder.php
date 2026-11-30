@@ -7,6 +7,7 @@ use App\Models\Role;
 use App\Models\StudentStatus;
 use App\Models\SystemSetting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class SiakadMasterSeeder extends Seeder
 {
@@ -41,11 +42,13 @@ class SiakadMasterSeeder extends Seeder
             );
         }
 
-        foreach ([['active', 'Aktif'], ['leave', 'Cuti'], ['inactive', 'Nonaktif'], ['graduated', 'Lulus']] as [$code, $name]) {
-            StudentStatus::updateOrCreate(
-                ['code' => $code],
-                ['name' => $name, 'is_active' => true]
-            );
+        if (Schema::hasColumn('student_statuses', 'code')) {
+            foreach ([['active', 'Aktif'], ['leave', 'Cuti'], ['inactive', 'Nonaktif'], ['graduated', 'Lulus']] as [$code, $name]) {
+                StudentStatus::updateOrCreate(
+                    ['code' => $code],
+                    ['name' => $name, 'is_active' => true]
+                );
+            }
         }
 
         foreach ([

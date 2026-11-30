@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -440,35 +440,35 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             Beranda
         </a>
-        <a class="nav-item" href="#" id="nav-krs">
+        <a class="nav-item" href="{{ route('mahasiswa.krs') }}" id="nav-krs">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             KRS
         </a>
-        <a class="nav-item" href="#" id="nav-jadwal">
+        <a class="nav-item" href="{{ route('mahasiswa.jadwal-kuliah') }}" id="nav-jadwal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             Jadwal Kuliah
         </a>
-        <a class="nav-item" href="#" id="nav-nilai">
+        <a class="nav-item" href="{{ route('mahasiswa.nilai') }}" id="nav-nilai">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             Nilai
         </a>
-        <a class="nav-item" href="#" id="nav-khs">
+        <a class="nav-item" href="{{ route('mahasiswa.khs') }}" id="nav-khs">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             Kartu Hasil Studi (KHS)
         </a>
-        <a class="nav-item" href="#" id="nav-data-akademik">
+        <a class="nav-item" href="{{ route('mahasiswa.data-akademik') }}" id="nav-data-akademik">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             Data Akademik
         </a>
-        <a class="nav-item" href="#" id="nav-keuangan">
+        <a class="nav-item" href="{{ route('mahasiswa.keuangan') }}" id="nav-keuangan">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             Keuangan
         </a>
-        <a class="nav-item" href="#" id="nav-surat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Pengajuan Surat
+        <a class="nav-item" href="{{ route('mahasiswa.presensi') }}" id="nav-presensi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Presensi &amp; Perizinan
         </a>
-        <a class="nav-item" href="#" id="nav-pengaturan">
+        <a class="nav-item" href="{{ route('mahasiswa.pengaturan') }}" id="nav-pengaturan">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             Pengaturan
         </a>
@@ -488,8 +488,8 @@
     <header class="topbar">
         <div class="topbar-welcome">
             <div class="tw-greeting">Selamat Datang,</div>
-            <div class="tw-name">Mahasiswa</div>
-            <div class="tw-sub">S1 Sistem Informasi &nbsp;|&nbsp; NPM 11523000</div>
+            <div class="tw-name" id="topbar-name">{{ Auth::user()->name ?? 'Mahasiswa' }}</div>
+            <div class="tw-sub" id="topbar-sub"><span id="topbar-prodi">-</span> &nbsp;|&nbsp; NPM <span id="topbar-npm">{{ Auth::user()->npm ?? '-' }}</span></div>
         </div>
 
         <div class="topbar-search">
@@ -498,10 +498,10 @@
         </div>
 
         <div class="topbar-user" id="topbar-user-menu">
-            <div class="user-avatar">M</div>
+            <div class="user-avatar" id="topbar-avatar">{{ strtoupper(substr(Auth::user()->name ?? 'M', 0, 1)) }}</div>
             <div class="user-info">
-                <div class="uname">Mahasiswa</div>
-                <div class="urole">S1 Sistem Informasi</div>
+                <div class="uname" id="topbar-uname">{{ Auth::user()->name ?? 'Mahasiswa' }}</div>
+                <div class="urole" id="topbar-urole">Mahasiswa</div>
             </div>
         </div>
     </header>
@@ -511,11 +511,11 @@
 
         <!-- Welcome Header -->
         <div class="welcome-header">
-            <div class="wh-avatar">M</div>
+            <div class="wh-avatar" id="wh-avatar">{{ strtoupper(substr(Auth::user()->name ?? 'M', 0, 1)) }}</div>
             <div class="wh-text">
                 <div class="wh1">Selamat Datang,</div>
-                <div class="wh2">Mahasiswa</div>
-                <div class="wh3">S1 Sistem Informasi &nbsp;|&nbsp; NPM 11523000</div>
+                <div class="wh2" id="wh-name">{{ Auth::user()->name ?? 'Mahasiswa' }}</div>
+                <div class="wh3"><span id="wh-prodi">-</span> &nbsp;|&nbsp; NPM <span id="wh-npm">{{ Auth::user()->npm ?? '-' }}</span></div>
             </div>
         </div>
 
@@ -526,9 +526,9 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                 </div>
                 <div class="stat-info">
-                    <div class="val">22 SKS</div>
+                    <div class="val" id="val-sks">0 SKS</div>
                     <div class="label">Total SKS Diambil</div>
-                    <div class="sub-label">dari 22 SKS</div>
+                    <div class="sub-label" id="sub-sks">dari 24 SKS</div>
                 </div>
             </div>
 
@@ -537,9 +537,9 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 </div>
                 <div class="stat-info">
-                    <div class="val">7</div>
+                    <div class="val" id="val-matkul">0</div>
                     <div class="label">Mata Kuliah Aktif</div>
-                    <div class="sub-label">Semester 7</div>
+                    <div class="sub-label" id="sub-matkul">-</div>
                 </div>
             </div>
 
@@ -548,9 +548,9 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </div>
                 <div class="stat-info">
-                    <div class="val">4.00</div>
+                    <div class="val" id="val-ipk">0.00</div>
                     <div class="label">IPK Semester Ini</div>
-                    <div class="sub-label">Dari 4.00</div>
+                    <div class="sub-label" id="sub-ipk">Dari 4.00</div>
                 </div>
             </div>
 
@@ -559,12 +559,12 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 </div>
                 <div class="stat-info">
-                    <div class="stat-status-badge">
+                    <div class="stat-status-badge" id="val-status">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        Aktif
+                        <span id="val-status-text">-</span>
                     </div>
                     <div class="label">Status Akademik</div>
-                    <div class="sub-label">Semester Ganjil 2026/2027</div>
+                    <div class="sub-label" id="sub-status">-</div>
                 </div>
             </div>
         </div>
@@ -575,31 +575,12 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title"><span class="dot"></span> Jadwal Kuliah Hari Ini</div>
-                    <div class="card-badge">Kamis, 15 Okt 2026</div>
+                    <div class="card-badge" id="jadwal-today-date">-</div>
                 </div>
                 <div class="card-body">
-                    <div class="jadwal-list">
-                        <div class="jadwal-item">
-                            <div class="jadwal-time">
-                                <span class="jt-range">14:00 – 16:30</span>
-                                <span class="badge-berlangsung">Berlangsung</span>
-                            </div>
-                            <div class="jadwal-matkul">COLLABORATIVE COMPUTING</div>
-                            <div class="jadwal-detail">
-                                Offline – Gedung SH – Lab C<br>
-                                Sesi 5 &nbsp;| &nbsp;<span>Hartanto Satyo Nugraha</span>
-                            </div>
-                        </div>
-                        <div class="jadwal-item">
-                            <div class="jadwal-time">
-                                <span class="jt-range">14:00 – 16:30</span>
-                                <span class="badge-berlangsung">Berlangsung</span>
-                            </div>
-                            <div class="jadwal-matkul">COLLABORATIVE COMPUTING</div>
-                            <div class="jadwal-detail">
-                                Offline – Gedung SH – Lab C<br>
-                                Sesi 5 &nbsp;| &nbsp;<span>Hartanto Satyo Nugraha</span>
-                            </div>
+                    <div class="jadwal-list" id="jadwal-hari-ini-list">
+                        <div style="text-align:center; padding:24px 12px; color:var(--text-muted); font-size:12.5px;">
+                            Memuat jadwal hari ini...
                         </div>
                     </div>
                 </div>
@@ -608,23 +589,23 @@
             <!-- KRS Semester -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title"><span class="dot"></span> KRS Semester Ganjil 2026–2027</div>
+                    <div class="card-title" id="krs-card-title"><span class="dot"></span> KRS Semester</div>
                 </div>
                 <div class="krs-content">
                     <div class="krs-circle">
-                        <div class="kc-val">22</div>
+                        <div class="kc-val" id="krs-circle-sks">0</div>
                         <div class="kc-label">SKS</div>
                     </div>
                     <div class="krs-details">
-                        <div class="krs-row"><span class="kr-label">Matkul Diambil</span><span class="kr-val">7</span></div>
-                        <div class="krs-row"><span class="kr-label">SKS Terpenuhi</span><span class="kr-val">22</span></div>
-                        <div class="krs-row"><span class="kr-label">SKS Maksimal</span><span class="kr-val">22</span></div>
+                        <div class="krs-row"><span class="kr-label">Matkul Diambil</span><span class="kr-val" id="krs-matkul-count">0</span></div>
+                        <div class="krs-row"><span class="kr-label">SKS Terpenuhi</span><span class="kr-val" id="krs-sks-terpenuhi">0</span></div>
+                        <div class="krs-row"><span class="kr-label">SKS Maksimal</span><span class="kr-val" id="krs-sks-maks">24</span></div>
                     </div>
-                    <div class="krs-status">
+                    <div class="krs-status" id="krs-status-box">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                         <div>
-                            <div class="ks-text">KRS Sudah Disetujui</div>
-                            <div class="ks-sub">Terakhir diperbarui 15 Okt 2026, 14.00</div>
+                            <div class="ks-text" id="krs-status-text">Belum ada data KRS</div>
+                            <div class="ks-sub" id="krs-status-sub">-</div>
                         </div>
                     </div>
                 </div>
@@ -635,14 +616,9 @@
                 <div class="card-header">
                     <div class="card-title"><span class="dot"></span> Informasi</div>
                 </div>
-                <div class="info-panel">
-                    <div class="info-item">
-                        <div class="info-dot"></div>
-                        <div class="info-text">Ada Materi baru, <strong>TI SERVICE MANAGEMENT</strong> sesi 6</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-dot"></div>
-                        <div class="info-text">Ada Materi baru, <strong>SOCIAL RESPONSIBILITY</strong> sesi 6</div>
+                <div class="info-panel" id="info-list">
+                    <div style="text-align:center; padding:24px 12px; color:var(--text-muted); font-size:12.5px;">
+                        Memuat informasi...
                     </div>
                 </div>
             </div>
@@ -661,7 +637,7 @@
                     </div>
                     <div class="ipk-score-box">
                         <div class="ipk-score-label">IPK saat ini</div>
-                        <div class="ipk-score-val">3.90</div>
+                        <div class="ipk-score-val" id="ipk-score-val">0.00</div>
                     </div>
                 </div>
             </div>
@@ -669,24 +645,11 @@
             <!-- Tugas -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title"><span class="dot"></span> Tugas yang perlu Di kerjakan</div>
+                    <div class="card-title"><span class="dot"></span> Tugas yang perlu Dikerjakan</div>
                 </div>
-                <div class="tugas-list">
-                    <div class="tugas-item">
-                        <div class="tugas-num">1. Studi Kasus</div>
-                        <div class="tugas-name">COLLABORATIVE COMPUTING</div>
-                        <div class="tugas-deadline">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                            Batas waktu: Kamis, 15 Okt 2026, 14.00
-                        </div>
-                    </div>
-                    <div class="tugas-item">
-                        <div class="tugas-num">2. Praktik</div>
-                        <div class="tugas-name">SOCIAL RESPONSIBILITY</div>
-                        <div class="tugas-deadline">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                            Batas waktu: Kamis, 30 Okt 2026, 00.00
-                        </div>
+                <div class="tugas-list" id="tugas-list">
+                    <div style="text-align:center; padding:24px 12px; color:var(--text-muted); font-size:12.5px;">
+                        Memuat daftar tugas...
                     </div>
                 </div>
             </div>
@@ -696,10 +659,9 @@
                 <div class="card-header">
                     <div class="card-title"><span class="dot"></span> Keuangan</div>
                 </div>
-                <div class="keuangan-panel">
-                    <div class="keuangan-status">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        <p>Anda sudah melakukan pembayaran pada semester ini</p>
+                <div class="keuangan-panel" id="keuangan-panel">
+                    <div class="keuangan-status" style="background:#f8fafc; border-color:var(--border);">
+                        <p style="color:var(--text-muted);">Memuat status keuangan...</p>
                     </div>
                 </div>
             </div>
@@ -709,23 +671,37 @@
 </div>
 
 <script>
-// ========== IPK LINE CHART ==========
-(function () {
+const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+let ipkChartInstance = null;
+
+function escHtml(str) {
+    return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ========== FORMAT TANGGAL HARI INI ==========
+document.getElementById('jadwal-today-date').textContent = new Date().toLocaleDateString('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+});
+
+// ========== RENDER IPK LINE CHART ==========
+function renderIpkChart(labels, values) {
     const ctx = document.getElementById('ipkChart').getContext('2d');
-    const labels = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Sem 7'];
-    const data   = [3.45, 3.55, 3.60, 3.72, 3.80, 3.85, 3.90];
+    if (ipkChartInstance) ipkChartInstance.destroy();
+
+    const safeLabels = (labels && labels.length) ? labels : ['-'];
+    const safeValues = (values && values.length) ? values : [0];
 
     const gradient = ctx.createLinearGradient(0, 0, 0, 160);
     gradient.addColorStop(0, 'rgba(22,163,74,0.25)');
     gradient.addColorStop(1, 'rgba(22,163,74,0)');
 
-    new Chart(ctx, {
+    ipkChartInstance = new Chart(ctx, {
         type: 'line',
         data: {
-            labels,
+            labels: safeLabels,
             datasets: [{
                 label: 'IPK',
-                data,
+                data: safeValues,
                 borderColor: '#16a34a',
                 backgroundColor: gradient,
                 borderWidth: 2.5,
@@ -750,7 +726,7 @@
                     padding: 10,
                     cornerRadius: 8,
                     callbacks: {
-                        label: ctx => ' IPK: ' + ctx.parsed.y.toFixed(2)
+                        label: ctx => ' IPK: ' + Number(ctx.parsed.y || 0).toFixed(2)
                     }
                 }
             },
@@ -760,17 +736,192 @@
                     ticks: { font: { family: 'Plus Jakarta Sans', size: 10 }, color: '#64748b' }
                 },
                 y: {
-                    min: 3.0,
+                    min: 0,
                     max: 4.0,
                     grid: { color: '#f1f5f9', lineWidth: 1 },
-                    ticks: { font: { family: 'Plus Jakarta Sans', size: 10 }, color: '#64748b',
-                             stepSize: 0.2,
-                             callback: v => v.toFixed(2) }
+                    ticks: {
+                        font: { family: 'Plus Jakarta Sans', size: 10 },
+                        color: '#64748b',
+                        stepSize: 1.0,
+                        callback: v => v.toFixed(2)
+                    }
                 }
             }
         }
     });
-})();
+}
+
+// ========== LOAD PROFILE ==========
+async function loadProfile() {
+    try {
+        const res = await fetch('/api/mahasiswa/profile', {
+            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf }
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        const p = json.data || json;
+
+        const name  = p.name || '-';
+        const npm   = p.npm || '-';
+        const prodi = p.prodi || p.study_program || '-';
+        const init  = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'M';
+
+        document.getElementById('topbar-name').textContent   = name;
+        document.getElementById('topbar-uname').textContent  = name;
+        document.getElementById('topbar-prodi').textContent  = prodi;
+        document.getElementById('topbar-npm').textContent    = npm;
+        document.getElementById('topbar-urole').textContent  = prodi;
+        document.getElementById('topbar-avatar').textContent = init;
+
+        document.getElementById('wh-avatar').textContent = init;
+        document.getElementById('wh-name').textContent   = name;
+        document.getElementById('wh-prodi').textContent  = prodi;
+        document.getElementById('wh-npm').textContent    = npm;
+    } catch (e) {}
+}
+
+// ========== LOAD DASHBOARD DATA ==========
+async function loadDashboard() {
+    try {
+        const res = await fetch('/api/mahasiswa/dashboard', {
+            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf }
+        });
+
+        if (!res.ok) {
+            renderEmptyStates();
+            return;
+        }
+
+        const json = await res.json();
+        const d = json.data || json;
+
+        // 1. Stat cards
+        const sksDiambil = d.sks_diambil ?? 0;
+        const sksMax     = d.sks_maksimal ?? 24;
+        const totalMk    = d.total_matkul ?? 0;
+        const semester   = d.semester_label || d.semester || '-';
+        const ipk        = Number(d.ipk ?? 0);
+        const status     = d.status_akademik || '-';
+
+        document.getElementById('val-sks').textContent        = `${sksDiambil} SKS`;
+        document.getElementById('sub-sks').textContent        = `dari ${sksMax} SKS`;
+        document.getElementById('val-matkul').textContent     = totalMk;
+        document.getElementById('sub-matkul').textContent     = semester;
+        document.getElementById('val-ipk').textContent        = ipk.toFixed(2);
+        document.getElementById('val-status-text').textContent= status;
+        document.getElementById('sub-status').textContent     = semester;
+
+        // 2. Jadwal hari ini
+        renderJadwalHariIni(d.jadwal_hari_ini || []);
+
+        // 3. KRS summary
+        const krs = d.krs || {};
+        document.getElementById('krs-card-title').innerHTML = `<span class="dot"></span> KRS ${escHtml(krs.periode || semester)}`;
+        document.getElementById('krs-circle-sks').textContent    = krs.sks_diambil ?? sksDiambil;
+        document.getElementById('krs-matkul-count').textContent  = krs.total_matkul ?? totalMk;
+        document.getElementById('krs-sks-terpenuhi').textContent = krs.sks_terpenuhi ?? sksDiambil;
+        document.getElementById('krs-sks-maks').textContent      = krs.sks_maksimal ?? sksMax;
+        document.getElementById('krs-status-text').textContent   = krs.status_label || 'Belum ada data KRS';
+        document.getElementById('krs-status-sub').textContent    = krs.updated_at ? `Terakhir diperbarui ${krs.updated_at}` : '-';
+
+        // 4. Informasi / Pengumuman
+        renderInformasi(d.informasi || d.announcements || []);
+
+        // 5. IPK Chart
+        const ipkHist = d.ipk_history || [];
+        const labels  = ipkHist.map(i => i.label || `Sem ${i.semester}`);
+        const values  = ipkHist.map(i => Number(i.ipk || 0));
+        renderIpkChart(labels, values);
+        document.getElementById('ipk-score-val').textContent = ipk.toFixed(2);
+
+        // 6. Tugas
+        renderTugas(d.tugas || []);
+
+        // 7. Keuangan
+        renderKeuangan(d.keuangan || null);
+
+    } catch (e) {
+        renderEmptyStates();
+    }
+}
+
+function renderEmptyStates() {
+    renderJadwalHariIni([]);
+    renderInformasi([]);
+    renderIpkChart([], []);
+    renderTugas([]);
+    renderKeuangan(null);
+}
+
+function renderJadwalHariIni(items) {
+    const el = document.getElementById('jadwal-hari-ini-list');
+    if (!items || items.length === 0) {
+        el.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:12.5px;">Tidak ada jadwal kuliah hari ini.</div>`;
+        return;
+    }
+    el.innerHTML = items.map(item => `
+        <div class="jadwal-item">
+            <div class="jadwal-time">
+                <span class="jt-range">${escHtml(item.waktu || ((item.jam_mulai || '') + (item.jam_selesai ? ' – ' + item.jam_selesai : '')))}</span>
+                ${item.status ? `<span class="badge-berlangsung">${escHtml(item.status)}</span>` : ''}
+            </div>
+            <div class="jadwal-matkul">${escHtml(item.nama_mk || item.course_name || '-')}</div>
+            <div class="jadwal-detail">
+                ${escHtml(item.ruangan || item.mode || '-')}<br>
+                ${item.sesi ? `Sesi ${escHtml(item.sesi)} &nbsp;|&nbsp; ` : ''}<span>${escHtml(item.dosen || item.lecturer || '-')}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderInformasi(items) {
+    const el = document.getElementById('info-list');
+    if (!items || items.length === 0) {
+        el.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:12.5px;">Belum ada informasi terbaru.</div>`;
+        return;
+    }
+    el.innerHTML = items.map(item => `
+        <div class="info-item">
+            <div class="info-dot"></div>
+            <div class="info-text">${escHtml(item.title || item.judul || item.message || '')}</div>
+        </div>
+    `).join('');
+}
+
+function renderTugas(items) {
+    const el = document.getElementById('tugas-list');
+    if (!items || items.length === 0) {
+        el.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:12.5px;">Tidak ada tugas yang perlu dikerjakan.</div>`;
+        return;
+    }
+    el.innerHTML = items.map((t, idx) => `
+        <div class="tugas-item">
+            <div class="tugas-num">${idx + 1}. ${escHtml(t.jenis || t.type || 'Tugas')}</div>
+            <div class="tugas-name">${escHtml(t.nama_mk || t.title || '-')}</div>
+            <div class="tugas-deadline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Batas waktu: ${escHtml(t.deadline || '-')}
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderKeuangan(keuangan) {
+    const el = document.getElementById('keuangan-panel');
+    if (!keuangan || !keuangan.message) {
+        el.innerHTML = `
+            <div class="keuangan-status" style="background:#f8fafc; border-color:var(--border);">
+                <p style="color:var(--text-muted);">Belum ada data tagihan atau pembayaran.</p>
+            </div>`;
+        return;
+    }
+    const isPaid = keuangan.lunas === true || keuangan.status === 'paid';
+    el.innerHTML = `
+        <div class="keuangan-status" style="${isPaid ? '' : 'background:#fef3c7; border-color:#fde68a;'}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${isPaid ? '' : 'color:#d97706;'}"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <p style="${isPaid ? '' : 'color:#92400e;'}">${escHtml(keuangan.message)}</p>
+        </div>`;
+}
 
 // ========== NAV ACTIVE ==========
 document.querySelectorAll('.nav-item').forEach(item => {
@@ -783,18 +934,18 @@ document.querySelectorAll('.nav-item').forEach(item => {
 
 function handleLogout() {
     if (confirm('Apakah Anda yakin ingin keluar dari sistem SI-AKAD?')) {
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
         fetch('/api/logout', {
             method: 'POST',
-            headers: {
-                'Accept': 'application/json',
-                'X-CSRF-TOKEN': csrfToken
-            }
+            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf }
         }).finally(() => {
             window.location.href = '/login';
         });
     }
 }
+
+// ========== INIT ==========
+loadProfile();
+loadDashboard();
 </script>
 </body>
 </html>

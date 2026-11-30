@@ -57,7 +57,7 @@ return new class extends Migration
         // 4. User Has Roles Table
         if (!Schema::hasTable('user_has_roles')) {
             Schema::create('user_has_roles', function (Blueprint $table) {
-                $table->unsignedInteger('user_id');
+                $table->unsignedBigInteger('user_id');
                 $table->unsignedBigInteger('role_id');
                 $table->primary(['user_id', 'role_id']);
                 $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
@@ -179,7 +179,7 @@ return new class extends Migration
         if (!Schema::hasTable('audit_logs')) {
             Schema::create('audit_logs', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('user_id')->nullable();
+                $table->unsignedBigInteger('user_id')->nullable();
                 $table->string('user_name', 150)->nullable();
                 $table->string('user_role', 50)->nullable();
                 $table->string('action', 100);
@@ -272,7 +272,7 @@ return new class extends Migration
             Schema::create('class_lecturers', function (Blueprint $table) {
                 $table->id();
                 $table->unsignedBigInteger('course_class_id');
-                $table->unsignedInteger('lecturer_id');
+                $table->unsignedBigInteger('lecturer_id');
                 $table->enum('role', ['Koordinator', 'Anggota', 'Praktika'])->default('Koordinator');
                 $table->integer('teaching_load_sks')->default(3);
                 $table->timestamps();
@@ -286,8 +286,8 @@ return new class extends Migration
         if (!Schema::hasTable('academic_advisors')) {
             Schema::create('academic_advisors', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('lecturer_id');
-                $table->unsignedInteger('student_id');
+                $table->unsignedBigInteger('lecturer_id');
+                $table->unsignedBigInteger('student_id');
                 $table->unsignedBigInteger('academic_year_id')->nullable();
                 $table->date('assigned_date')->nullable();
                 $table->boolean('is_active')->default(true);
@@ -323,12 +323,12 @@ return new class extends Migration
         if (!Schema::hasTable('student_statuses')) {
             Schema::create('student_statuses', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('student_id');
+                $table->unsignedBigInteger('student_id');
                 $table->unsignedBigInteger('academic_year_id')->nullable();
                 $table->enum('status', ['Aktif', 'Cuti', 'Drop Out', 'Lulus', 'Non-Aktif', 'Mangkir', 'Meninggal'])->default('Aktif');
                 $table->text('reason')->nullable();
                 $table->string('decree_number', 100)->nullable();
-                $table->unsignedInteger('updated_by_user_id')->nullable();
+                $table->unsignedBigInteger('updated_by_user_id')->nullable();
                 $table->date('effective_date')->nullable();
                 $table->timestamps();
 
@@ -362,7 +362,7 @@ return new class extends Migration
             Schema::create('exam_invigilators', function (Blueprint $table) {
                 $table->id();
                 $table->unsignedBigInteger('exam_schedule_id');
-                $table->unsignedInteger('invigilator_id');
+                $table->unsignedBigInteger('invigilator_id');
                 $table->enum('role', ['Pengawas 1', 'Pengawas 2', 'Cadangan'])->default('Pengawas 1');
                 $table->enum('attendance_status', ['Hadir', 'Izin', 'Alpa'])->default('Hadir');
                 $table->string('notes')->nullable();
@@ -409,7 +409,7 @@ return new class extends Migration
                 $table->unsignedBigInteger('course_class_id')->unique();
                 $table->boolean('is_locked')->default(true);
                 $table->dateTime('locked_at')->nullable();
-                $table->unsignedInteger('unlocked_by_user_id')->nullable();
+                $table->unsignedBigInteger('unlocked_by_user_id')->nullable();
                 $table->dateTime('unlocked_at')->nullable();
                 $table->dateTime('unlock_until')->nullable();
                 $table->text('unlock_reason')->nullable();
@@ -445,7 +445,7 @@ return new class extends Migration
                 $table->longText('content');
                 $table->enum('target_role', ['Semua', 'Mahasiswa', 'Dosen Pengajar', 'Dosen Wali', 'Bendahara', 'Admin'])->default('Semua');
                 $table->enum('priority', ['Biasa', 'Penting', 'Mendesak'])->default('Biasa');
-                $table->unsignedInteger('author_id')->nullable();
+                $table->unsignedBigInteger('author_id')->nullable();
                 $table->boolean('is_published')->default(true);
                 $table->dateTime('published_at')->nullable();
                 $table->dateTime('expires_at')->nullable();

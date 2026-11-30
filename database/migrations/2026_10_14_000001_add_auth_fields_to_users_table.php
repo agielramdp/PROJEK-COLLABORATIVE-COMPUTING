@@ -19,6 +19,15 @@ return new class extends Migration
             if (! Schema::hasColumn('users', 'role')) {
                 $table->string('role')->default('mahasiswa')->after('name');
             }
+            if (! Schema::hasColumn('users', 'npm')) {
+                $table->string('npm', 30)->nullable()->after('name');
+            }
+            if (! Schema::hasColumn('users', 'username')) {
+                $table->string('username', 100)->nullable()->unique()->after('npm');
+            }
+            if (! Schema::hasColumn('users', 'password_hash')) {
+                $table->string('password_hash')->nullable()->after('password');
+            }
             if (! Schema::hasColumn('users', 'identity_number')) {
                 $table->string('identity_number')->nullable()->after('email');
             }

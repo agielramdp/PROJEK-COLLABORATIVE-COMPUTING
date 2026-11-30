@@ -24,7 +24,7 @@ return new class extends Migration
             Schema::create('krs_khs', function (Blueprint $table) {
                 $table->id();
                 $table->enum('type', ['KRS', 'KHS'])->default('KRS');
-                $table->unsignedInteger('student_id')->nullable();
+                $table->unsignedBigInteger('student_id')->nullable();
                 $table->string('nim', 30);
                 $table->string('nama', 150);
                 $table->string('prodi', 100)->default('Teknik Informatika');

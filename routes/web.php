@@ -122,6 +122,22 @@ Route::get('/dashboard', function () {
 Route::prefix('mahasiswa')->name('mahasiswa.')->middleware('auth')->group(function () {
     // Mahasiswa Dashboard
     Route::get('/dashboard', [MahasiswaDashboardController::class, 'index'])->name('dashboard');
+    // Mahasiswa KRS
+    Route::get('/krs', [MahasiswaDashboardController::class, 'krs'])->name('krs');
+    // Mahasiswa Jadwal Kuliah
+    Route::get('/jadwal-kuliah', [MahasiswaDashboardController::class, 'jadwalKuliah'])->name('jadwal-kuliah');
+    // Mahasiswa Nilai
+    Route::get('/nilai', [MahasiswaDashboardController::class, 'nilai'])->name('nilai');
+    // Mahasiswa KHS
+    Route::get('/khs', [MahasiswaDashboardController::class, 'khs'])->name('khs');
+    // Mahasiswa Data Akademik
+    Route::get('/data-akademik', [MahasiswaDashboardController::class, 'dataAkademik'])->name('data-akademik');
+    // Mahasiswa Keuangan
+    Route::get('/keuangan', [MahasiswaDashboardController::class, 'keuangan'])->name('keuangan');
+    // Mahasiswa Presensi & Perizinan
+    Route::get('/presensi', [MahasiswaDashboardController::class, 'presensi'])->name('presensi');
+    // Mahasiswa Pengaturan
+    Route::get('/pengaturan', [MahasiswaDashboardController::class, 'pengaturan'])->name('pengaturan');
 });
 
 // Mahasiswa Route Aliases / Backward Compatibility

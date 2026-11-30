@@ -25,7 +25,7 @@ return new class extends Migration
                 $table->foreignId('previous_status_id')->nullable()->constrained('student_statuses')->restrictOnDelete();
                 $table->foreignId('new_status_id')->constrained('student_statuses')->restrictOnDelete();
                 $table->foreignId('academic_year_id')->nullable()->constrained()->restrictOnDelete();
-                $table->unsignedInteger('changed_by')->nullable();
+                $table->unsignedBigInteger('changed_by')->nullable();
                 $table->foreign('changed_by')->references('id')->on('users')->nullOnDelete();
                 $table->date('changed_at');
                 $table->text('reason')->nullable();
@@ -77,7 +77,7 @@ return new class extends Migration
                 $table->foreignId('semester_id')->constrained()->restrictOnDelete();
                 $table->foreignId('course_id')->nullable()->constrained()->restrictOnDelete();
                 $table->foreignId('class_id')->nullable()->constrained('classes')->restrictOnDelete();
-                $table->unsignedInteger('unlocked_by')->nullable();
+                $table->unsignedBigInteger('unlocked_by')->nullable();
                 $table->foreign('unlocked_by')->references('id')->on('users')->nullOnDelete();
                 $table->dateTime('deadline_at');
                 $table->boolean('is_locked')->default(false);
@@ -90,7 +90,7 @@ return new class extends Migration
         if (! Schema::hasTable('announcements')) {
             Schema::create('announcements', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('created_by');
+                $table->unsignedBigInteger('created_by');
                 $table->foreign('created_by')->references('id')->on('users')->restrictOnDelete();
                 $table->string('title', 200);
                 $table->text('content');
