@@ -153,6 +153,11 @@ Route::get('/dashboard-mahasiswa', function () {
 // ==========================================
 Route::prefix('dosen-wali')->name('dosen-wali.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [DosenWaliDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/mahasiswa-bimbingan', [DosenWaliDashboardController::class, 'mahasiswaBimbingan'])->name('mahasiswa-bimbingan');
+    Route::get('/krs-mahasiswa', [DosenWaliDashboardController::class, 'krsMahasiswa'])->name('krs-mahasiswa');
+    Route::get('/nilai-mahasiswa', [DosenWaliDashboardController::class, 'nilaiMahasiswa'])->name('nilai-mahasiswa');
+    Route::get('/laporan', [DosenWaliDashboardController::class, 'laporan'])->name('laporan');
+    Route::get('/pengaturan', [DosenWaliDashboardController::class, 'pengaturan'])->name('pengaturan');
 });
 
 Route::get('/dosen-wali', function () {
@@ -388,6 +393,42 @@ Route::prefix('api')->group(function () {
         Route::get('/lecturer-assignments/{id}', [LecturerAssignmentController::class, 'show'])->name('lecturer-assignments.show');
         Route::put('/lecturer-assignments/{id}', [LecturerAssignmentController::class, 'update'])->name('lecturer-assignments.update');
         Route::delete('/lecturer-assignments/{id}', [LecturerAssignmentController::class, 'destroy'])->name('lecturer-assignments.destroy');
+    });
+
+    // Dosen Wali API
+    Route::prefix('dosen-wali')->name('api.dosen-wali.')->group(function () {
+        Route::get('/profile', [DosenWaliDashboardController::class, 'apiProfile'])->name('profile');
+        Route::get('/dashboard', [DosenWaliDashboardController::class, 'apiDashboard'])->name('dashboard');
+
+        // Mahasiswa Bimbingan
+        Route::get('/mahasiswa-bimbingan', [DosenWaliDashboardController::class, 'apiMahasiswaBimbingan'])->name('mahasiswa-bimbingan.index');
+        Route::get('/mahasiswa-bimbingan/export', [DosenWaliDashboardController::class, 'apiMahasiswaBimbinganExport'])->name('mahasiswa-bimbingan.export');
+        Route::get('/mahasiswa-bimbingan/{studentId}', [DosenWaliDashboardController::class, 'apiMahasiswaBimbinganDetail'])->name('mahasiswa-bimbingan.show');
+
+        // KRS Mahasiswa
+        Route::get('/krs-mahasiswa', [DosenWaliDashboardController::class, 'apiKrsMahasiswa'])->name('krs-mahasiswa.index');
+        Route::post('/krs-mahasiswa/approve-bulk', [DosenWaliDashboardController::class, 'apiKrsApproveBulk'])->name('krs-mahasiswa.approve-bulk');
+        Route::get('/krs-mahasiswa/{studentId}', [DosenWaliDashboardController::class, 'apiKrsMahasiswaDetail'])->name('krs-mahasiswa.show');
+        Route::post('/krs-mahasiswa/{krsId}/approve', [DosenWaliDashboardController::class, 'apiKrsApprove'])->name('krs-mahasiswa.approve');
+        Route::post('/krs-mahasiswa/{krsId}/reject', [DosenWaliDashboardController::class, 'apiKrsReject'])->name('krs-mahasiswa.reject');
+
+        // Nilai Mahasiswa
+        Route::get('/nilai-mahasiswa', [DosenWaliDashboardController::class, 'apiNilaiMahasiswa'])->name('nilai-mahasiswa.index');
+        Route::get('/nilai-mahasiswa/export', [DosenWaliDashboardController::class, 'apiNilaiMahasiswaExport'])->name('nilai-mahasiswa.export');
+        Route::get('/nilai-mahasiswa/{studentId}', [DosenWaliDashboardController::class, 'apiNilaiMahasiswaDetail'])->name('nilai-mahasiswa.show');
+
+        // Laporan Perkembangan Akademik
+        Route::get('/laporan', [DosenWaliDashboardController::class, 'apiLaporan'])->name('laporan.index');
+        Route::post('/laporan', [DosenWaliDashboardController::class, 'apiLaporanStore'])->name('laporan.store');
+        Route::get('/laporan/{id}', [DosenWaliDashboardController::class, 'apiLaporanShow'])->name('laporan.show');
+        Route::put('/laporan/{id}', [DosenWaliDashboardController::class, 'apiLaporanUpdate'])->name('laporan.update');
+        Route::delete('/laporan/{id}', [DosenWaliDashboardController::class, 'apiLaporanDestroy'])->name('laporan.destroy');
+        Route::get('/laporan/{id}/download', [DosenWaliDashboardController::class, 'apiLaporanDownload'])->name('laporan.download');
+
+        // Pengaturan Dosen Wali
+        Route::get('/pengaturan', [DosenWaliDashboardController::class, 'apiPengaturan'])->name('pengaturan.index');
+        Route::post('/pengaturan', [DosenWaliDashboardController::class, 'apiPengaturanUpdate'])->name('pengaturan.update');
+        Route::post('/pengaturan/password', [DosenWaliDashboardController::class, 'apiPengaturanPassword'])->name('pengaturan.password');
     });
 
     // Public / Shared Feeds for User Dashboards (Mahasiswa, Dosen, etc.)
