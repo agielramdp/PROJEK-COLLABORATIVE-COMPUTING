@@ -172,6 +172,20 @@ Route::get('/dosen-wali', function () {
 // ==========================================
 Route::prefix('dosen-pengajar')->name('dosen-pengajar.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [DosenPengajarDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/jadwal-ketersediaan', [DosenPengajarDashboardController::class, 'jadwalKetersediaan'])->name('jadwal');
+    Route::get('/mata-kuliah', [DosenPengajarDashboardController::class, 'mataKuliah'])->name('mata-kuliah');
+    Route::get('/materi-tugas', [DosenPengajarDashboardController::class, 'materiTugas'])->name('materi-tugas');
+    Route::get('/presensi', [DosenPengajarDashboardController::class, 'presensi'])->name('presensi');
+    Route::get('/ujian', [DosenPengajarDashboardController::class, 'ujian'])->name('ujian');
+    Route::get('/penilaian', [DosenPengajarDashboardController::class, 'penilaian'])->name('penilaian');
+    Route::get('/profil', [DosenPengajarDashboardController::class, 'profil'])->name('profil');
+
+    // Legacy route aliases for backward compatibility
+    Route::get('/krs', [DosenPengajarDashboardController::class, 'krs'])->name('krs');
+    Route::get('/jadwal-kuliah', [DosenPengajarDashboardController::class, 'jadwalKuliah'])->name('jadwal-kuliah');
+    Route::get('/nilai', [DosenPengajarDashboardController::class, 'nilai'])->name('nilai');
+    Route::get('/khs', [DosenPengajarDashboardController::class, 'khs'])->name('khs');
+    Route::get('/data-akademik', [DosenPengajarDashboardController::class, 'dataAkademik'])->name('data-akademik');
 });
 
 Route::get('/dosen-pengajar', function () {
@@ -186,6 +200,15 @@ Route::get('/dosen-pengajar', function () {
 // ==========================================
 Route::prefix('bendahara')->name('bendahara.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [BendaharaDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/biaya-tarif', [BendaharaDashboardController::class, 'biayaTarif'])->name('biaya-tarif');
+    Route::get('/tagihan', [BendaharaDashboardController::class, 'tagihan'])->name('tagihan');
+    Route::get('/cicilan', [BendaharaDashboardController::class, 'cicilan'])->name('cicilan');
+    Route::get('/jadwal-agenda', [BendaharaDashboardController::class, 'jadwalAgenda'])->name('jadwal-agenda');
+    Route::get('/konfirmasi-pembayaran', [BendaharaDashboardController::class, 'konfirmasiPembayaran'])->name('konfirmasi-pembayaran');
+    Route::get('/potongan-beasiswa', [BendaharaDashboardController::class, 'potonganBeasiswa'])->name('potongan-beasiswa');
+    Route::get('/kunci-krs', [BendaharaDashboardController::class, 'kunciKrs'])->name('kunci-krs');
+    Route::get('/laporan', [BendaharaDashboardController::class, 'laporan'])->name('laporan');
+    Route::get('/pengaturan', [BendaharaDashboardController::class, 'pengaturan'])->name('pengaturan');
 });
 
 Route::get('/bendahara', function () {
@@ -429,6 +452,22 @@ Route::prefix('api')->group(function () {
         Route::get('/pengaturan', [DosenWaliDashboardController::class, 'apiPengaturan'])->name('pengaturan.index');
         Route::post('/pengaturan', [DosenWaliDashboardController::class, 'apiPengaturanUpdate'])->name('pengaturan.update');
         Route::post('/pengaturan/password', [DosenWaliDashboardController::class, 'apiPengaturanPassword'])->name('pengaturan.password');
+    });
+
+    // Dosen Pengajar API
+    Route::prefix('dosen-pengajar')->name('api.dosen-pengajar.')->group(function () {
+        Route::get('/bootstrap', [DosenPengajarDashboardController::class, 'apiBootstrap'])->name('bootstrap');
+        Route::post('/sync', [DosenPengajarDashboardController::class, 'apiSyncState'])->name('sync');
+        Route::post('/reset', [DosenPengajarDashboardController::class, 'apiResetState'])->name('reset');
+        Route::get('/export/{type}', [DosenPengajarDashboardController::class, 'apiExport'])->name('export');
+    });
+
+    // Bendahara API
+    Route::prefix('bendahara')->name('api.bendahara.')->group(function () {
+        Route::get('/bootstrap', [BendaharaDashboardController::class, 'apiBootstrap'])->name('bootstrap');
+        Route::post('/sync', [BendaharaDashboardController::class, 'apiSyncState'])->name('sync');
+        Route::post('/reset', [BendaharaDashboardController::class, 'apiResetState'])->name('reset');
+        Route::get('/export/{type}', [BendaharaDashboardController::class, 'apiExport'])->name('export');
     });
 
     // Public / Shared Feeds for User Dashboards (Mahasiswa, Dosen, etc.)
