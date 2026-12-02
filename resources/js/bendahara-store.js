@@ -184,23 +184,13 @@ class BendaharaStore {
         if (this.initialized) return this.state;
         this.initialized = true;
 
-        const hasLocal = !!this.loadLocal();
         try {
             const res = await fetch('/api/bendahara/bootstrap', { headers: { 'Accept': 'application/json' } });
             if (res.ok) {
                 const json = await res.json();
                 if (json?.success && json.data) {
-                    if (!hasLocal) {
-                        this.state = json.data;
-                        this.saveLocal();
-                    } else if (json.data.profile?.authName) {
-                        this.state.profile = {
-                            ...this.state.profile,
-                            authUserId: json.data.profile.authUserId,
-                            email: this.state.profile.email || json.data.profile.email,
-                        };
-                        this.saveLocal();
-                    }
+                    this.state = json.data;
+                    this.saveLocal();
                     this.emit();
                 }
             }

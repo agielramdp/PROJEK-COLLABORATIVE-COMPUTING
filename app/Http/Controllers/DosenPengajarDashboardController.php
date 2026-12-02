@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AcademicYear;
+use App\Models\PortalState;
 use App\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -88,14 +89,20 @@ class DosenPengajarDashboardController extends Controller
 
     public function apiBootstrap(Request $request)
     {
-        $state = $request->session()->get(self::SESSION_STATE_KEY);
+        $user = Auth::user();
+        $portalKey = 'dosen_pengajar_portal_' . ($user?->id ?? 'default');
+        $record = PortalState::where('portal_key', $portalKey)->first();
 
-        if (!is_array($state)) {
+        if (!$record || !is_array($record->state_json)) {
             $state = $this->buildDefaultState();
-            $request->session()->put(self::SESSION_STATE_KEY, $state);
+            $record = PortalState::updateOrCreate(
+                ['portal_key' => $portalKey],
+                ['user_id' => $user?->id, 'state_json' => $state]
+            );
+        } else {
+            $state = $record->state_json;
         }
 
-        $user = Auth::user();
         if ($user) {
             $state['profile']['authUserId'] = $user->id;
             if (!empty($user->name) && $user->name !== 'Dosen Pengajar') {
@@ -125,23 +132,43 @@ class DosenPengajarDashboardController extends Controller
             ], 422);
         }
 
-        $request->session()->put(self::SESSION_STATE_KEY, $payload);
+        $user = Auth::user();
+        $portalKey = 'dosen_pengajar_portal_' . ($user?->id ?? 'default');
 
-        $actionLog = $request->input('auditAction');
-        if (is_string($actionLog) && $actionLog !== '') {
-            $this->safeAuditLog('dosen_pengajar', $actionLog, (string) $request->input('auditDetail', ''));
+        PortalState::updateOrCreate(
+            ['portal_key' => $portalKey],
+            ['user_id' => $user?->id, 'state_json' => $payload]
+        );
+
+        $actionLog = (string) $request->input('auditAction', '');
+        if ($user && $actionLog === 'update_profile' && isset($payload['profile'])) {
+            $newName = trim((string) ($payload['profile']['fullName'] ?? $payload['profile']['name'] ?? ''));
+            if ($newName !== '') {
+                $user->name = $newName;
+                $user->save();
+            }
+        }
+
+        if ($actionLog !== '') {
+            $this->safeAuditLog('DosenPengajar', $actionLog, (string) $request->input('auditDetail', ''));
         }
 
         return response()->json([
             'success' => true,
-            'message' => 'State Dosen Pengajar tersinkronisasi.',
+            'message' => 'State Dosen Pengajar tersinkronisasi ke database.',
         ]);
     }
 
     public function apiResetState(Request $request)
     {
+        $user = Auth::user();
+        $portalKey = 'dosen_pengajar_portal_' . ($user?->id ?? 'default');
         $state = $this->buildDefaultState();
-        $request->session()->put(self::SESSION_STATE_KEY, $state);
+
+        PortalState::updateOrCreate(
+            ['portal_key' => $portalKey],
+            ['user_id' => $user?->id, 'state_json' => $state]
+        );
 
         return response()->json([
             'success' => true,
@@ -152,7 +179,10 @@ class DosenPengajarDashboardController extends Controller
 
     public function apiExport(Request $request, string $type)
     {
-        $state = $request->session()->get(self::SESSION_STATE_KEY) ?? $this->buildDefaultState();
+        $user = Auth::user();
+        $portalKey = 'dosen_pengajar_portal_' . ($user?->id ?? 'default');
+        $record = PortalState::where('portal_key', $portalKey)->first();
+        $state = ($record && is_array($record->state_json)) ? $record->state_json : $this->buildDefaultState();
         $courseId = $request->query('course', 'SI-5A');
 
         $filename = match ($type) {
@@ -322,7 +352,7 @@ class DosenPengajarDashboardController extends Controller
     {
         try {
             if (class_exists(AuditLogger::class)) {
-                AuditLogger::log($module, $action, $description);
+                AuditLogger::log(strtoupper($action), $module, ['detail' => $description]);
             }
         } catch (Throwable $e) {
             // Silently ignore if DB is offline

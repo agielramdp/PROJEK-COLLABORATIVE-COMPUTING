@@ -180,7 +180,8 @@
             const data = await res.json();
             if (res.ok && data?.success) {
                 fb.style.color = '#16a34a';
-                fb.textContent = data.message || 'Kode OTP dikirim ke email.';
+                fb.textContent = data.otp_demo ? `${data.message} (OTP Demo: ${data.otp_demo})` : (data.message || 'Kode OTP dikirim ke email.');
+                app.toast('Kode OTP Terkirim', fb.textContent, 'info');
                 return;
             }
             throw new Error('Fallback');
@@ -260,7 +261,7 @@
             document.getElementById('set-google-email').textContent = p.googleEmail || p.email;
             document.getElementById('set-recovery-email').textContent = p.googleEmail || p.email;
             if (!document.getElementById('otp-email').value) {
-                document.getElementById('otp-email').value = p.googleEmail || p.email || '';
+                document.getElementById('otp-email').value = p.email || p.googleEmail || '';
             }
 
             document.getElementById('set-google-badge').innerHTML = p.googleConnected

@@ -418,8 +418,37 @@ Route::prefix('api')->group(function () {
         Route::delete('/lecturer-assignments/{id}', [LecturerAssignmentController::class, 'destroy'])->name('lecturer-assignments.destroy');
     });
 
+    // Mahasiswa API
+    Route::prefix('mahasiswa')->name('api.mahasiswa.')->middleware('auth')->group(function () {
+        Route::get('/profile', [MahasiswaDashboardController::class, 'apiProfile'])->name('profile');
+        Route::put('/profile', [MahasiswaDashboardController::class, 'apiUpdateProfile'])->name('profile.update');
+        Route::get('/dashboard', [MahasiswaDashboardController::class, 'apiDashboard'])->name('dashboard');
+        Route::get('/semesters', [MahasiswaDashboardController::class, 'apiSemesters'])->name('semesters');
+        Route::get('/krs/periodes', [MahasiswaDashboardController::class, 'apiKrsPeriodes'])->name('krs.periodes');
+        Route::get('/krs', [MahasiswaDashboardController::class, 'apiKrs'])->name('krs');
+        Route::get('/schedules', [MahasiswaDashboardController::class, 'apiSchedules'])->name('schedules');
+        Route::get('/grades', [MahasiswaDashboardController::class, 'apiGrades'])->name('grades');
+        Route::get('/ipk', [MahasiswaDashboardController::class, 'apiIpk'])->name('ipk');
+        Route::get('/grades/history', [MahasiswaDashboardController::class, 'apiGradesHistory'])->name('grades.history');
+        Route::get('/khs', [MahasiswaDashboardController::class, 'apiKhs'])->name('khs');
+        Route::get('/khs/pdf', [MahasiswaDashboardController::class, 'apiKhsPdf'])->name('khs.pdf');
+        Route::get('/academic-data', [MahasiswaDashboardController::class, 'apiAcademicData'])->name('academic-data');
+        Route::get('/keuangan/tagihan', [MahasiswaDashboardController::class, 'apiKeuanganTagihan'])->name('keuangan.tagihan');
+        Route::get('/keuangan/riwayat', [MahasiswaDashboardController::class, 'apiKeuanganRiwayat'])->name('keuangan.riwayat');
+        Route::post('/keuangan/bayar', [MahasiswaDashboardController::class, 'apiKeuanganBayar'])->name('keuangan.bayar');
+        Route::get('/presensi/rekap', [MahasiswaDashboardController::class, 'apiPresensiRekap'])->name('presensi.rekap');
+        Route::get('/presensi/jadwal-hari-ini', [MahasiswaDashboardController::class, 'apiPresensiJadwalHariIni'])->name('presensi.jadwal-hari-ini');
+        Route::get('/presensi/riwayat', [MahasiswaDashboardController::class, 'apiPresensiRiwayat'])->name('presensi.riwayat');
+        Route::post('/presensi/ajukan', [MahasiswaDashboardController::class, 'apiPresensiAjukan'])->name('presensi.ajukan');
+        Route::get('/pengaturan', [MahasiswaDashboardController::class, 'apiPengaturan'])->name('pengaturan');
+        Route::put('/pengaturan/notifikasi', [MahasiswaDashboardController::class, 'apiPengaturanNotifikasi'])->name('pengaturan.notifikasi');
+        Route::put('/pengaturan/preferensi', [MahasiswaDashboardController::class, 'apiPengaturanPreferensi'])->name('pengaturan.preferensi');
+        Route::put('/pengaturan/password', [MahasiswaDashboardController::class, 'apiPengaturanPassword'])->name('pengaturan.password');
+        Route::get('/pengaturan/sesi', [MahasiswaDashboardController::class, 'apiPengaturanSesi'])->name('pengaturan.sesi');
+    });
+
     // Dosen Wali API
-    Route::prefix('dosen-wali')->name('api.dosen-wali.')->group(function () {
+    Route::prefix('dosen-wali')->name('api.dosen-wali.')->middleware('auth')->group(function () {
         Route::get('/profile', [DosenWaliDashboardController::class, 'apiProfile'])->name('profile');
         Route::get('/dashboard', [DosenWaliDashboardController::class, 'apiDashboard'])->name('dashboard');
 
@@ -455,7 +484,7 @@ Route::prefix('api')->group(function () {
     });
 
     // Dosen Pengajar API
-    Route::prefix('dosen-pengajar')->name('api.dosen-pengajar.')->group(function () {
+    Route::prefix('dosen-pengajar')->name('api.dosen-pengajar.')->middleware('auth')->group(function () {
         Route::get('/bootstrap', [DosenPengajarDashboardController::class, 'apiBootstrap'])->name('bootstrap');
         Route::post('/sync', [DosenPengajarDashboardController::class, 'apiSyncState'])->name('sync');
         Route::post('/reset', [DosenPengajarDashboardController::class, 'apiResetState'])->name('reset');
@@ -463,7 +492,7 @@ Route::prefix('api')->group(function () {
     });
 
     // Bendahara API
-    Route::prefix('bendahara')->name('api.bendahara.')->group(function () {
+    Route::prefix('bendahara')->name('api.bendahara.')->middleware('auth')->group(function () {
         Route::get('/bootstrap', [BendaharaDashboardController::class, 'apiBootstrap'])->name('bootstrap');
         Route::post('/sync', [BendaharaDashboardController::class, 'apiSyncState'])->name('sync');
         Route::post('/reset', [BendaharaDashboardController::class, 'apiResetState'])->name('reset');

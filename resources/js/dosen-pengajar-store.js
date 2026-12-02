@@ -303,8 +303,7 @@ class DosenPengajarStore {
             if (res.ok) {
                 const json = await res.json();
                 if (json?.success && json?.data) {
-                    const local = this.loadLocal();
-                    this.state = local ? { ...json.data, ...local } : json.data;
+                    this.state = json.data;
                     this.saveLocal();
                 }
             }

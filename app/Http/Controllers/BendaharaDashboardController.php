@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AcademicYear;
+use App\Models\PortalState;
 use App\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -72,14 +73,20 @@ class BendaharaDashboardController extends Controller
 
     public function apiBootstrap(Request $request)
     {
-        $state = $request->session()->get(self::SESSION_STATE_KEY);
+        $user = Auth::user();
+        $portalKey = 'bendahara_portal';
+        $record = PortalState::where('portal_key', $portalKey)->first();
 
-        if (!is_array($state)) {
+        if (!$record || !is_array($record->state_json)) {
             $state = $this->buildDefaultState();
-            $request->session()->put(self::SESSION_STATE_KEY, $state);
+            $record = PortalState::updateOrCreate(
+                ['portal_key' => $portalKey],
+                ['user_id' => $user?->id, 'state_json' => $state]
+            );
+        } else {
+            $state = $record->state_json;
         }
 
-        $user = Auth::user();
         if ($user) {
             $state['profile']['authUserId'] = $user->id;
             $state['profile']['authName'] = $user->name ?: $state['profile']['authName'];
@@ -105,23 +112,41 @@ class BendaharaDashboardController extends Controller
             ], 422);
         }
 
-        $request->session()->put(self::SESSION_STATE_KEY, $payload);
+        $user = Auth::user();
+        $portalKey = 'bendahara_portal';
 
-        $actionLog = $request->input('auditAction');
-        if (is_string($actionLog) && $actionLog !== '') {
-            $this->safeAuditLog('bendahara', $actionLog, (string) $request->input('auditDetail', ''));
+        PortalState::updateOrCreate(
+            ['portal_key' => $portalKey],
+            ['user_id' => $user?->id, 'state_json' => $payload]
+        );
+
+        $actionLog = (string) $request->input('auditAction', '');
+        if ($user && $actionLog === 'update_profile' && isset($payload['profile'])) {
+            $newName = trim((string) ($payload['profile']['authName'] ?? ''));
+            if ($newName !== '') {
+                $user->name = $newName;
+            }
+            $user->save();
+        }
+
+        if ($actionLog !== '') {
+            $this->safeAuditLog('Bendahara', $actionLog, (string) $request->input('auditDetail', ''));
         }
 
         return response()->json([
             'success' => true,
-            'message' => 'State Bendahara tersinkronisasi.',
+            'message' => 'State Bendahara tersinkronisasi ke database.',
         ]);
     }
 
     public function apiResetState(Request $request)
     {
+        $user = Auth::user();
         $state = $this->buildDefaultState();
-        $request->session()->put(self::SESSION_STATE_KEY, $state);
+        PortalState::updateOrCreate(
+            ['portal_key' => 'bendahara_portal'],
+            ['user_id' => $user?->id, 'state_json' => $state]
+        );
 
         return response()->json([
             'success' => true,
@@ -132,7 +157,8 @@ class BendaharaDashboardController extends Controller
 
     public function apiExport(Request $request, string $type)
     {
-        $state = $request->session()->get(self::SESSION_STATE_KEY) ?? $this->buildDefaultState();
+        $record = PortalState::where('portal_key', 'bendahara_portal')->first();
+        $state = ($record && is_array($record->state_json)) ? $record->state_json : $this->buildDefaultState();
 
         $filename = match ($type) {
             'tunggakan' => 'riwayat-tunggakan-krs-' . date('Y-m-d') . '.csv',
@@ -204,7 +230,7 @@ class BendaharaDashboardController extends Controller
     {
         try {
             if (class_exists(AuditLogger::class)) {
-                AuditLogger::log($module, $action, $description);
+                AuditLogger::log(strtoupper($action), $module, ['detail' => $description]);
             }
         } catch (Throwable $e) {
             // Silently ignore if DB is offline

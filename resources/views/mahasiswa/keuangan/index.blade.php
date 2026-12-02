@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -461,7 +461,7 @@ async function loadTagihan() {
             </div>
             <div class="tagihan-card">
                 <div class="tagihan-card-head">
-                    <input type="checkbox" class="tagihan-cb" data-amount="${jumlah}" checked onchange="recalcTotal()">
+                    <input type="checkbox" class="tagihan-cb" data-id="${t.id}" data-amount="${jumlah}" checked onchange="recalcTotal()">
                     <div>
                         <div class="title">${escHtml(t.nama || t.title || t.deskripsi || 'Tagihan')}</div>
                         <div class="id-transaksi">ID Transaksi ${escHtml(t.invoice_no || t.id_transaksi || t.id || '-')}</div>
@@ -540,10 +540,43 @@ function recalcTotal() {
     if (el) el.textContent = formatRupiah(total);
 }
 
-function bayarTagihan() {
-    // Frontend hanya membuka jalan — backend yang menangani transaksi
+async function bayarTagihan() {
+    const checked = Array.from(document.querySelectorAll('.tagihan-cb:checked'));
+    if (checked.length === 0) {
+        alert('Silakan pilih minimal satu tagihan untuk dibayar.');
+        return;
+    }
+    const invoiceIds = checked.map(c => parseInt(c.dataset.id, 10)).filter(id => !isNaN(id));
     const total = document.getElementById('total-bayar')?.textContent || '-';
-    alert(`Proses pembayaran sebesar ${total} akan diteruskan ke sistem pembayaran. Silakan hubungi bendahara atau gunakan portal pembayaran yang tersedia.`);
+    if (!confirm(`Konfirmasi pembayaran tagihan sebesar ${total} menggunakan saldo akun?`)) {
+        return;
+    }
+
+    const btn = document.querySelector('.btn-bayar');
+    if (btn) { btn.disabled = true; btn.textContent = 'Memproses...'; }
+
+    try {
+        const res = await fetch('/api/mahasiswa/keuangan/bayar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrf
+            },
+            body: JSON.stringify({ invoice_ids: invoiceIds })
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+            alert(json.message || 'Pembayaran berhasil!');
+            await Promise.all([loadTagihan(), loadRiwayat()]);
+        } else {
+            alert(json.message || 'Gagal memproses pembayaran.');
+            if (btn) { btn.disabled = false; btn.textContent = 'Bayar Tagihan'; }
+        }
+    } catch (e) {
+        alert('Terjadi kesalahan koneksi saat memproses pembayaran.');
+        if (btn) { btn.disabled = false; btn.textContent = 'Bayar Tagihan'; }
+    }
 }
 
 // ===== Load riwayat pembayaran =====

@@ -379,7 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('prof-phone').value = p.phone || '';
             document.getElementById('prof-homebase').value = p.homebase || '';
             document.getElementById('prof-alamat').value = p.alamat || '';
-            document.getElementById('otp-email').value = p.recoveryEmail || p.googleEmail || '';
+            document.getElementById('otp-email').value = p.email || p.recoveryEmail || p.googleEmail || '';
             profileFormSeeded = true;
         }
 

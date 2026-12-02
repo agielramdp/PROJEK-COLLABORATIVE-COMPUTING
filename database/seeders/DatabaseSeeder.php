@@ -95,5 +95,7 @@ class DatabaseSeeder extends Seeder
                 'password_hash' => Hash::make('bendahara123'),
             ]
         );
+
+        $this->call(PortalDataSeeder::class);
     }
 }

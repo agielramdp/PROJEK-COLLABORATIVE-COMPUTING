@@ -11,7 +11,7 @@ return new class extends Migration
         if (!Schema::hasTable('advisor_reports')) {
             Schema::create('advisor_reports', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedBigInteger('lecturer_id');
+                $table->unsignedInteger('lecturer_id');
                 $table->unsignedBigInteger('academic_year_id')->nullable();
                 $table->string('title', 200);
                 $table->string('academic_year_label', 60)->nullable();
@@ -30,7 +30,7 @@ return new class extends Migration
         if (!Schema::hasTable('advisor_preferences')) {
             Schema::create('advisor_preferences', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedBigInteger('lecturer_id')->unique();
+                $table->unsignedInteger('lecturer_id')->unique();
                 $table->integer('student_quota')->default(24);
                 $table->string('advising_room', 150)->nullable();
                 $table->boolean('online_consultation')->default(true);
