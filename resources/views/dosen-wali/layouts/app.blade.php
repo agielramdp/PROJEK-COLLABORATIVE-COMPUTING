@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 
     <style>
@@ -45,18 +46,23 @@
 
         /* ===== SIDEBAR ===== */
         .sidebar {
-            width: 245px;
-            background-color: var(--sidebar-bg);
+            width: 262px;
+            background: linear-gradient(180deg, #642f8e 0%, #4b1f6f 100%);
             color: #ffffff;
             display: flex;
             flex-direction: column;
             flex-shrink: 0;
-            min-height: 100vh;
-            position: sticky;
+            height: 100vh;
+            position: fixed;
             top: 0;
-            padding: 22px 14px 18px;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+            padding: 18px 12px 16px;
             z-index: 50;
-            box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08);
+            box-shadow: 4px 0 22px rgba(15, 23, 42, 0.09);
         }
 
         .brand-header {
@@ -86,14 +92,30 @@
         .nav-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            border-radius: 10px;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: 9px;
             color: var(--sidebar-text);
             text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 500;
-            transition: all 0.18s ease;
+            font-size: 12.5px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: all 0.16s ease;
+        }
+
+        .nav-texts { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+        .nav-title { font-size: 12.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .nav-item.active .nav-title { font-weight: 700; }
+        .nav-sub { font-size: 10px; color: rgba(243, 232, 255, 0.78); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .dw-mobile-toggle {
+            display: none;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 7px 9px;
+            cursor: pointer;
+            color: #0f172a;
         }
 
         .nav-item:hover { background-color: var(--sidebar-hover); color: #ffffff; }
@@ -128,6 +150,8 @@
 
         /* ===== MAIN CONTENT & TOP BANNER ===== */
         .main-wrapper {
+            margin-left: 262px;
+            width: calc(100% - 262px);
             flex-grow: 1;
             display: flex;
             flex-direction: column;
@@ -136,16 +160,23 @@
         }
 
         .welcome-banner {
-            background: linear-gradient(135deg, #eef6ff 0%, #f5f8ff 100%);
-            border: 1px solid #e0ecff;
-            border-radius: 16px;
-            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            border: 1px solid rgba(226, 232, 240, 0.85);
+            box-shadow: 0 3px 16px rgba(15, 23, 42, 0.04);
+            border-radius: 14px;
+            padding: 14px 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            gap: 18px;
             margin-bottom: 22px;
             flex-wrap: wrap;
+            position: sticky;
+            top: 10px;
+            z-index: 40;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
         }
 
         .banner-left { display: flex; align-items: center; gap: 16px; }
@@ -237,6 +268,14 @@
             border: 1px solid #e2e8f0;
             padding: 4px 12px 4px 4px;
             border-radius: 9999px;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .user-pill:hover {
+            background: #f3e8ff;
+            border-color: #d8b4fe;
         }
         .user-pill-avatar {
             width: 28px;
@@ -535,17 +574,51 @@
         @media (max-width: 1024px) {
             .summary-grid-3 { grid-template-columns: 1fr; }
         }
-        @media (max-width: 768px) {
-            body { flex-direction: column; }
-            .sidebar { width: 100%; min-height: auto; position: static; }
-            .main-wrapper { padding: 14px; }
+        @media (max-width: 960px) {
+            .sidebar { left: -280px; transition: left 0.22s ease; }
+            .sidebar.mobile-open { left: 0; }
+            .main-wrapper { margin-left: 0; width: 100%; padding: 14px; }
+            .dw-mobile-toggle { display: inline-flex; }
             .top-search-box { display: none; }
         }
+        .notif-btn:hover { background: #f3e8ff; border-color: #d8b4fe; }
+        .dw-search-results {
+            position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14); z-index: 90;
+            max-height: 280px; overflow-y: auto; display: none;
+        }
+        .dw-search-results.open { display: block; }
+        .dw-search-item {
+            display: block; padding: 9px 13px; text-decoration: none; color: #0f172a;
+            border-bottom: 1px solid #f1f5f9; font-size: 12px;
+        }
+        .dw-search-item:hover { background: #f3e8ff; }
+        .dw-search-item strong { display: block; font-size: 12.5px; color: #5c2a82; }
+        .dw-search-item span { font-size: 11px; color: #64748b; }
+
+        .dw-notif-wrap { position: relative; }
+        .dw-notif-panel {
+            position: absolute; top: calc(100% + 8px); right: 0; width: 340px;
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16); z-index: 95;
+            display: none; overflow: hidden;
+        }
+        .dw-notif-panel.open { display: block; animation: siakadModalPop 0.16s ease; }
+        .dw-notif-item {
+            display: flex; gap: 10px; padding: 10px 14px; text-decoration: none;
+            color: #0f172a; border-bottom: 1px solid #f1f5f9; transition: background 0.12s;
+        }
+        .dw-notif-item:hover { background: #f8fafc; }
+        .dw-notif-item.unread { background: #f3e8ff; }
+        .dw-notif-dot { width: 8px; height: 8px; border-radius: 50%; background: #7e22ce; margin-top: 5px; flex-shrink: 0; }
+        .dw-notif-item:not(.unread) .dw-notif-dot { background: #cbd5e1; }
     </style>
+    @include('partials.portal-polish')
     @stack('styles')
 </head>
 <body>
-    <aside class="sidebar">
+    <aside class="sidebar" id="dw-sidebar">
         <a href="{{ route('dosen-wali.dashboard') }}" class="brand-header">
             <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
                 <path d="M12 30C12 30 25 38 50 38C75 38 88 30 88 30C88 30 92 68 50 94C8 68 12 30 12 30Z" fill="#ffffff" fill-opacity="0.14"/>
@@ -569,7 +642,10 @@
                         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                         <polyline points="9 22 9 12 15 12 15 22"/>
                     </svg>
-                    <span>Beranda</span>
+                    <div class="nav-texts">
+                        <span class="nav-title">Beranda</span>
+                        <span class="nav-sub">Ringkasan Perwalian</span>
+                    </div>
                 </a>
             </li>
             <li>
@@ -578,7 +654,10 @@
                         <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                         <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                     </svg>
-                    <span>Mahasiswa bimbingan</span>
+                    <div class="nav-texts">
+                        <span class="nav-title">Mahasiswa Bimbingan</span>
+                        <span class="nav-sub">Monitoring &amp; Konsultasi</span>
+                    </div>
                 </a>
             </li>
             <li>
@@ -589,7 +668,10 @@
                         <line x1="16" y1="13" x2="8" y2="13"/>
                         <line x1="16" y1="17" x2="8" y2="17"/>
                     </svg>
-                    <span>KRS Mahasiswa</span>
+                    <div class="nav-texts">
+                        <span class="nav-title">KRS Mahasiswa</span>
+                        <span class="nav-sub">Validasi &amp; Persetujuan</span>
+                    </div>
                 </a>
             </li>
             <li>
@@ -597,7 +679,10 @@
                     <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
                     </svg>
-                    <span>Nilai Mahasiswa</span>
+                    <div class="nav-texts">
+                        <span class="nav-title">Nilai Mahasiswa</span>
+                        <span class="nav-sub">Rekap Nilai &amp; IPK</span>
+                    </div>
                 </a>
             </li>
             <li>
@@ -606,7 +691,10 @@
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                         <circle cx="12" cy="10" r="3"/>
                     </svg>
-                    <span>laporan</span>
+                    <div class="nav-texts">
+                        <span class="nav-title">Laporan</span>
+                        <span class="nav-sub">Evaluasi &amp; Berita Acara</span>
+                    </div>
                 </a>
             </li>
             <li>
@@ -615,7 +703,10 @@
                         <circle cx="12" cy="12" r="3"/>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                     </svg>
-                    <span>pengaturan</span>
+                    <div class="nav-texts">
+                        <span class="nav-title">Pengaturan</span>
+                        <span class="nav-sub">Profil &amp; Preferensi</span>
+                    </div>
                 </a>
             </li>
         </ul>
@@ -635,6 +726,11 @@
     <main class="main-wrapper">
         <div class="welcome-banner">
             <div class="banner-left">
+                <button type="button" class="dw-mobile-toggle" onclick="document.getElementById('dw-sidebar').classList.toggle('mobile-open')" aria-label="Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
                 <div class="banner-avatar">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
@@ -656,21 +752,33 @@
                         <circle cx="11" cy="11" r="8"/>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                     </svg>
-                    <input type="text" id="global-search-input" placeholder="Cari informasi">
+                    <input type="text" id="global-search-input" placeholder="Cari menu, mahasiswa, atau KRS...">
+                    <div class="dw-search-results" id="dw-search-results"></div>
                 </div>
 
-                <button type="button" class="notif-btn" title="Notifikasi" id="notif-bell-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                    </svg>
-                    <span class="notif-badge" id="notif-count">0</span>
-                </button>
+                <div class="dw-notif-wrap" id="dw-notif-wrap">
+                    <button type="button" class="notif-btn" title="Notifikasi" id="notif-bell-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notif-badge" id="notif-count" style="display:none;">0</span>
+                    </button>
+                    <div class="dw-notif-panel" id="dw-notif-panel">
+                        <div style="padding:12px 14px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;">
+                            <span style="font-size:13px;font-weight:800;color:#0f172a;">Notifikasi Dosen Wali</span>
+                            <button type="button" onclick="markAllDwNotificationsRead()" style="border:none;background:none;color:#5c2a82;font-size:11.5px;font-weight:700;cursor:pointer;">Tandai Semua Dibaca</button>
+                        </div>
+                        <div id="dw-notif-list" style="max-height:300px;overflow-y:auto;">
+                            <div style="padding:18px;text-align:center;color:#64748b;font-size:12px;">Memuat notifikasi...</div>
+                        </div>
+                    </div>
+                </div>
 
-                <div class="user-pill">
+                <a href="{{ route('dosen-wali.pengaturan') }}" class="user-pill" title="Pengaturan Akun Dosen Wali">
                     <div class="user-pill-avatar" id="header-user-initial">D</div>
                     <span class="user-pill-name" id="header-user-name">Dosen Wali</span>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -704,6 +812,134 @@
                 }).finally(() => { window.location.href = '/login'; });
             }
         }
+
+        const DW_READ_KEY = 'siakad_dw_notif_read_at';
+
+        async function loadDwNotifications() {
+            const listEl = document.getElementById('dw-notif-list');
+            const badgeEl = document.getElementById('notif-count');
+            if (!listEl || !badgeEl) return;
+
+            try {
+                const [krsRes, dashRes] = await Promise.allSettled([
+                    fetch('/api/dosen-wali/krs-mahasiswa', { headers: { 'Accept': 'application/json' } }),
+                    fetch('/api/dosen-wali/dashboard', { headers: { 'Accept': 'application/json' } }),
+                ]);
+
+                const items = [];
+
+                if (krsRes.status === 'fulfilled' && krsRes.value.ok) {
+                    const json = await krsRes.value.json();
+                    const rows = json.data?.students || json.data || json || [];
+                    (Array.isArray(rows) ? rows : []).filter(r => {
+                        const st = (r.krs_status || r.status || '').toLowerCase();
+                        return st.includes('menunggu') || st.includes('pending') || st.includes('diajukan');
+                    }).slice(0, 5).forEach(s => {
+                        items.push({
+                            title: 'Pengajuan KRS: ' + (s.nama || s.name || 'Mahasiswa'),
+                            desc: `NPM ${s.npm || '-'} • Menunggu validasi Dosen Wali`,
+                            time: s.updated_at || s.created_at || '',
+                            url: '{{ route("dosen-wali.krs-mahasiswa") }}'
+                        });
+                    });
+                }
+
+                if (dashRes.status === 'fulfilled' && dashRes.value.ok) {
+                    const json = await dashRes.value.json();
+                    const d = json.data || json || {};
+                    if (d.profile) dwUpdateProfileBanner(d.profile);
+                    (Array.isArray(d.notifications) ? d.notifications : []).slice(0, 4).forEach(n => {
+                        items.push({
+                            title: n.title || n.judul || 'Informasi Perwalian',
+                            desc: n.message || n.deskripsi || '',
+                            time: n.created_at || '',
+                            url: '{{ route("dosen-wali.dashboard") }}'
+                        });
+                    });
+                }
+
+                const readAt = Number(localStorage.getItem(DW_READ_KEY) || 0);
+                let unreadCount = 0;
+
+                if (!items.length) {
+                    listEl.innerHTML = '<div style="padding:20px;text-align:center;color:#64748b;font-size:12px;">Belum ada notifikasi terbaru.</div>';
+                    badgeEl.style.display = 'none';
+                    return;
+                }
+
+                listEl.innerHTML = items.slice(0, 8).map(item => {
+                    const ts = item.time ? new Date(item.time).getTime() : Date.now();
+                    const isUnread = ts > readAt;
+                    if (isUnread) unreadCount++;
+                    return `
+                        <a href="${dwEsc(item.url)}" class="dw-notif-item ${isUnread ? 'unread' : ''}">
+                            <span class="dw-notif-dot"></span>
+                            <div style="min-width:0;flex:1;">
+                                <div style="font-size:12px;font-weight:700;color:#0f172a;">${dwEsc(item.title)}</div>
+                                <div style="font-size:11px;color:#64748b;margin-top:2px;line-height:1.35;">${dwEsc(item.desc)}</div>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+
+                badgeEl.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+                badgeEl.style.display = unreadCount > 0 ? 'flex' : 'none';
+            } catch (e) {
+                listEl.innerHTML = '<div style="padding:18px;text-align:center;color:#64748b;font-size:12px;">Gagal memuat notifikasi.</div>';
+            }
+        }
+
+        function markAllDwNotificationsRead() {
+            localStorage.setItem(DW_READ_KEY, String(Date.now()));
+            document.querySelectorAll('#dw-notif-list .dw-notif-item.unread').forEach(el => el.classList.remove('unread'));
+            const badgeEl = document.getElementById('notif-count');
+            if (badgeEl) {
+                badgeEl.textContent = '0';
+                badgeEl.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDwNotifications();
+
+            const toggleBtn = document.getElementById('notif-bell-btn');
+            const panelEl = document.getElementById('dw-notif-panel');
+            if (toggleBtn && panelEl) {
+                toggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    panelEl.classList.toggle('open');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('#dw-notif-wrap')) panelEl.classList.remove('open');
+                });
+            }
+
+            const searchInput = document.getElementById('global-search-input');
+            const searchResults = document.getElementById('dw-search-results');
+            const menuLinks = [
+                { title: 'Beranda', sub: 'Ringkasan perwalian akademik', url: '{{ route("dosen-wali.dashboard") }}' },
+                { title: 'Mahasiswa Bimbingan', sub: 'Monitoring & konsultasi mahasiswa', url: '{{ route("dosen-wali.mahasiswa-bimbingan") }}' },
+                { title: 'KRS Mahasiswa', sub: 'Validasi & persetujuan KRS', url: '{{ route("dosen-wali.krs-mahasiswa") }}' },
+                { title: 'Nilai Mahasiswa', sub: 'Rekap nilai & IPK bimbingan', url: '{{ route("dosen-wali.nilai-mahasiswa") }}' },
+                { title: 'Laporan', sub: 'Evaluasi & berita acara perwalian', url: '{{ route("dosen-wali.laporan") }}' },
+                { title: 'Pengaturan', sub: 'Profil & preferensi Dosen Wali', url: '{{ route("dosen-wali.pengaturan") }}' },
+            ];
+
+            if (searchInput && searchResults) {
+                searchInput.addEventListener('input', () => {
+                    const q = searchInput.value.trim().toLowerCase();
+                    if (!q) { searchResults.classList.remove('open'); return; }
+                    const matches = menuLinks.filter(m => m.title.toLowerCase().includes(q) || m.sub.toLowerCase().includes(q));
+                    searchResults.innerHTML = matches.length
+                        ? matches.map(m => `<a class="dw-search-item" href="${m.url}"><strong>${m.title}</strong><span>${m.sub}</span></a>`).join('')
+                        : '<div style="padding:12px;text-align:center;color:#64748b;font-size:12px;">Menu tidak ditemukan</div>';
+                    searchResults.classList.add('open');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.top-search-box')) searchResults.classList.remove('open');
+                });
+            }
+        });
     </script>
     @stack('scripts')
 </body>

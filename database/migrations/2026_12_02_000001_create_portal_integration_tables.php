@@ -12,7 +12,7 @@ return new class extends Migration
             Schema::create('portal_states', function (Blueprint $table) {
                 $table->id();
                 $table->string('portal_key', 100)->unique();
-                $table->unsignedInteger('user_id')->nullable();
+                $table->unsignedBigInteger('user_id')->nullable();
                 $table->longText('state_json');
                 $table->timestamps();
 
@@ -23,7 +23,7 @@ return new class extends Migration
         if (!Schema::hasTable('student_enrollments')) {
             Schema::create('student_enrollments', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('student_id');
+                $table->unsignedBigInteger('student_id');
                 $table->unsignedBigInteger('course_class_id')->nullable();
                 $table->unsignedBigInteger('academic_year_id')->nullable();
                 $table->string('semester_label', 60)->default('Ganjil 2026/2027');
@@ -55,7 +55,7 @@ return new class extends Migration
         if (!Schema::hasTable('student_attendances')) {
             Schema::create('student_attendances', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('student_id');
+                $table->unsignedBigInteger('student_id');
                 $table->unsignedBigInteger('course_class_id')->nullable();
                 $table->string('semester_label', 60)->default('Ganjil 2026/2027');
                 $table->string('nama_mk', 150);
@@ -73,7 +73,7 @@ return new class extends Migration
         if (!Schema::hasTable('student_leave_requests')) {
             Schema::create('student_leave_requests', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('student_id');
+                $table->unsignedBigInteger('student_id');
                 $table->unsignedBigInteger('enrollment_id')->nullable();
                 $table->string('course_name', 150);
                 $table->date('tanggal');
@@ -81,7 +81,7 @@ return new class extends Migration
                 $table->text('keterangan')->nullable();
                 $table->string('bukti_path', 255)->nullable();
                 $table->enum('status', ['pending', 'disetujui', 'ditolak'])->default('pending');
-                $table->unsignedInteger('reviewed_by')->nullable();
+                $table->unsignedBigInteger('reviewed_by')->nullable();
                 $table->timestamps();
 
                 $table->foreign('student_id')->references('id')->on('users')->onDelete('cascade');
@@ -93,7 +93,7 @@ return new class extends Migration
         if (!Schema::hasTable('student_invoices')) {
             Schema::create('student_invoices', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('student_id');
+                $table->unsignedBigInteger('student_id');
                 $table->string('invoice_no', 50)->unique();
                 $table->string('title', 150);
                 $table->string('semester', 60)->default('Ganjil 2026/2027');
@@ -114,7 +114,7 @@ return new class extends Migration
         if (!Schema::hasTable('student_payments')) {
             Schema::create('student_payments', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('student_id');
+                $table->unsignedBigInteger('student_id');
                 $table->unsignedBigInteger('invoice_id')->nullable();
                 $table->string('payment_no', 60)->unique();
                 $table->bigInteger('amount')->default(0);
@@ -134,7 +134,7 @@ return new class extends Migration
         if (!Schema::hasTable('student_preferences')) {
             Schema::create('student_preferences', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('student_id')->unique();
+                $table->unsignedBigInteger('student_id')->unique();
                 $table->string('phone', 30)->nullable();
                 $table->boolean('notif_email')->default(true);
                 $table->boolean('notif_pengumuman')->default(true);
@@ -152,7 +152,7 @@ return new class extends Migration
         if (!Schema::hasTable('student_tasks')) {
             Schema::create('student_tasks', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('student_id');
+                $table->unsignedBigInteger('student_id');
                 $table->string('jenis', 50)->default('Tugas');
                 $table->string('nama_mk', 150);
                 $table->string('title', 200);

@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Pengumuman - SI-AKAD | Institut Informatika & Komputer</title>
+﻿@extends('admin.layouts.app')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+@section('title', 'Pengumuman')
+@section('page_title', 'Pengumuman')
+@section('top_sub', 'Universitas Informatika & Komputer')
+@section('breadcrumb', 'Pengumuman')
 
-    <style>
+@push('styles')
+<style>
+
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
@@ -28,15 +25,7 @@
             --color-danger: #ef4444;
         }
 
-        body {
-            font-family: var(--font-family);
-            background-color: var(--color-bg-page);
-            color: var(--color-text-dark);
-            min-height: 100vh;
-            display: flex;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+        
 
         /* ========================================================
            SIDEBAR
@@ -341,7 +330,7 @@
             color: #475569; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center;
         }
         .modal-close:hover { background: #e2e8f0; color: #0f172a; }
-        .modal-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; max-height: 70vh; overflow-y: auto; }
+        .modal-
         .form-group { display: flex; flex-direction: column; gap: 6px; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .form-label { font-size: 12.5px; font-weight: 600; color: #334155; }
@@ -384,182 +373,19 @@
             .stat-cards-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            body { flex-direction: column; }
+            
             .sidebar { width: 100%; min-height: auto; position: static; padding: 16px; }
             .nav-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
             .header-search { width: 100%; }
             .page-content { padding: 20px 16px; }
             .form-row { grid-template-columns: 1fr; }
         }
-    </style>
-</head>
-<body>
+    
+</style>
+@endpush
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <a href="{{ route('admin.dashboard') }}" class="brand-header">
-            <div class="brand-logo-wrap">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
-                    <path d="M12 30C12 30 25 38 50 38C75 38 88 30 88 30C88 30 92 68 50 94C8 68 12 30 12 30Z" fill="#ffffff" fill-opacity="0.12"/>
-                    <path d="M22 40C22 40 32 44 47 45V78C32 77 22 72 22 72V40Z" fill="#FFFFFF"/>
-                    <path d="M78 40C78 40 68 44 53 45V78C68 77 78 72 78 72V40Z" fill="#FFFFFF"/>
-                    <path d="M50 8L62 23H38L50 8Z" fill="#F5C036"/>
-                    <circle cx="50" cy="24" r="3.5" fill="#F5C036"/>
-                    <path d="M48 45H52V76H48V45Z" fill="#F5C036"/>
-                </svg>
-            </div>
-            <div class="brand-text-col">
-                <span class="brand-title">SI-AKAD</span>
-                <span class="brand-sub1">Sistem Informasi Akademik</span>
-                <span class="brand-sub2">Institut Informatika & Komputer</span>
-            </div>
-        </a>
-
-        <ul class="nav-menu">
-            <li>
-                <a href="{{ route('admin.dashboard') }}" class="nav-item">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                        <polyline points="9 22 9 12 15 12 15 22"/>
-                    </svg>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.users.index') }}" class="nav-item">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                        <circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
-                    <span>Manajemen Pengguna</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.master-data') }}" class="nav-item">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                    </svg>
-                    <span>Master Data Akademik</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.schedules.index') }}" class="nav-item">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                        <line x1="16" y1="2" x2="16" y2="6"/>
-                        <line x1="8" y1="2" x2="8" y2="6"/>
-                        <line x1="3" y1="10" x2="21" y2="10"/>
-                    </svg>
-                    <span>Jadwal Kuliah & Ujian</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.lecturer-assignments.index') }}" class="nav-item">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <rect x="3" y="3" width="7" height="7"/>
-                        <rect x="14" y="3" width="7" height="7"/>
-                        <rect x="14" y="14" width="7" height="7"/>
-                        <rect x="3" y="14" width="7" height="7"/>
-                    </svg>
-                    <span>Penugasan Dosen</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.krs-khs.index') }}" class="nav-item">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <line x1="16" y1="13" x2="8" y2="13"/>
-                        <line x1="16" y1="17" x2="8" y2="17"/>
-                    </svg>
-                    <span>KRS & KHS</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.announcements.index') }}" class="nav-item active">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22 4 12 14.01 9 11.01"/>
-                    </svg>
-                    <span>Pengumuman</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.audit-logs.index') }}" class="nav-item">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    </svg>
-                    <span>Audit Log</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.settings.index') }}" class="nav-item">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <circle cx="12" cy="12" r="3"/>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                    </svg>
-                    <span>Pengaturan</span>
-                </a>
-            </li>
-        </ul>
-
-        <div class="sidebar-footer">
-            <button type="button" class="btn-logout-sidebar" onclick="handleLogout()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                    <polyline points="16 17 21 12 16 7"/>
-                    <line x1="21" y1="12" x2="9" y2="12"/>
-                </svg>
-                <span>Keluar</span>
-            </button>
-        </div>
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <div class="main-wrapper">
-        <header class="top-header">
-            <div class="header-left">
-                <div class="header-avatar-circle">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                    </svg>
-                </div>
-                <div class="header-title-group">
-                    <span class="header-welcome">Selamat Datang, Admin</span>
-                    <h1 class="header-title">Pengumuman</h1>
-                    <p class="header-subtitle">Kelola informasi, edaran, dan pengumuman akademik</p>
-                </div>
-            </div>
-
-            <div class="header-right">
-                <div class="header-search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"/>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                    <input type="text" id="searchInput" placeholder="Cari pengumuman atau kategori...">
-                </div>
-
-                <button class="notif-btn" type="button" title="Notifikasi">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                    </svg>
-                    <span class="notif-badge">1</span>
-                </button>
-
-                <div class="profile-pill">
-                    <div class="profile-initials">AA</div>
-                    <span class="profile-name">Admin Akademik</span>
-                </div>
-            </div>
-        </header>
-
-        <main class="page-content">
-            <!-- ACTION TOOLBAR -->
+@section('content')
+<!-- ACTION TOOLBAR -->
             <div class="action-toolbar">
                 <div class="toolbar-left">
                     <button type="button" class="btn-primary-navy" onclick="openCreateModal()">
@@ -637,10 +463,8 @@
                     <div class="pagination-controls" id="paginationControls"></div>
                 </div>
             </div>
-        </main>
-    </div>
 
-    <!-- MODAL CREATE / EDIT -->
+<!-- MODAL CREATE / EDIT -->
     <div class="modal-backdrop" id="formModal">
         <div class="modal-box">
             <div class="modal-header">
@@ -730,9 +554,11 @@
     </div>
 
     <div class="toast-container" id="toastContainer"></div>
+@endsection
 
-    <script>
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+@push('scripts')
+<script>
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
         let announcements = [];
         let currentPage = 1;
         const perPage = 10;
@@ -1039,6 +865,6 @@
         });
 
         loadAnnouncements();
-    </script>
-</body>
-</html>
+
+</script>
+@endpush

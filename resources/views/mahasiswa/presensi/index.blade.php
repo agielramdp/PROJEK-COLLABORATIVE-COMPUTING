@@ -1,12 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presensi & Perizinan – SI-AKAD</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <style>
+﻿@extends('mahasiswa.layouts.app')
+
+@section('title', 'Presensi & Perizinan')
+@section('page_title', 'Presensi & Perizinan')
+@section('top_sub', 'Universitas Informatika & Komputer')
+@section('breadcrumb', 'Presensi & Perizinan')
+
+@push('styles')
+<style>
+
         :root {
             --green-900: #1a4731;
             --green-700: #256346;
@@ -17,7 +18,7 @@
             --shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f5f6fa; color: #1e293b; display: flex; min-height: 100vh; }
+        
 
         /* ===== SIDEBAR ===== */
         .sidebar {
@@ -119,7 +120,7 @@
         .card-title { font-size: 14px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 7px; }
         .card-title svg { width: 16px; height: 16px; }
         .semester-badge { font-size: 11px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 3px 10px; color: #64748b; display: flex; align-items: center; gap: 5px; }
-        .rekap-body { display: flex; align-items: center; gap: 24px; }
+        .rekap-
         .donut-wrap { position: relative; width: 100px; height: 100px; flex-shrink: 0; }
         .donut-wrap canvas { width: 100px !important; height: 100px !important; }
         .donut-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
@@ -196,100 +197,12 @@
 
         .loading-spin { display: inline-block; width: 18px; height: 18px; border: 2px solid #e2e8f0; border-top-color: var(--green-600); border-radius: 50%; animation: spin .6s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
-    </style>
-</head>
-<body>
+    
+</style>
+@endpush
 
-<!-- ===== SIDEBAR ===== -->
-<aside class="sidebar">
-    <div class="sidebar-brand">
-        <div class="brand-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-            </svg>
-        </div>
-        <div class="brand-texts">
-            <div class="b1">SI-AKAD</div>
-            <div class="b2">Sistem Informasi Akademik<br>Institut Informatika &amp; Komputer</div>
-        </div>
-    </div>
-
-    <nav class="sidebar-nav">
-        <a class="nav-item" href="{{ route('mahasiswa.dashboard') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            Beranda
-        </a>
-        <a class="nav-item" href="{{ route('mahasiswa.krs') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            KRS
-        </a>
-        <a class="nav-item" href="{{ route('mahasiswa.jadwal-kuliah') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Jadwal Kuliah
-        </a>
-        <a class="nav-item" href="{{ route('mahasiswa.nilai') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            Nilai
-        </a>
-        <a class="nav-item" href="{{ route('mahasiswa.khs') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            Kartu Hasil Studi (KHS)
-        </a>
-        <a class="nav-item" href="{{ route('mahasiswa.data-akademik') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            Data Akademik
-        </a>
-        <a class="nav-item" href="{{ route('mahasiswa.keuangan') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            Keuangan
-        </a>
-        <a class="nav-item active" href="{{ route('mahasiswa.presensi') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            Presensi &amp; Perizinan
-        </a>
-        <a class="nav-item" href="{{ route('mahasiswa.pengaturan') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            Pengaturan
-        </a>
-    </nav>
-
-    <div style="padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.1);">
-        <button type="button" onclick="handleLogout()" class="logout-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            Keluar Sistem
-        </button>
-    </div>
-</aside>
-
-<!-- ===== MAIN ===== -->
-<div class="main-wrap">
-    <!-- TOPBAR -->
-    <div class="topbar">
-        <div style="display:flex; align-items:center; gap:14px;">
-            <div class="student-avatar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
-            <div class="topbar-left">
-                <div class="univ-name">Universitas Informatika &amp; Komputer</div>
-                <div class="page-title">Presensi &amp; Perizinan</div>
-                <div class="student-info" id="student-info">memuat data...</div>
-            </div>
-        </div>
-        <div class="topbar-right">
-            <button class="notif-btn" title="Notifikasi">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                <span class="notif-badge"></span>
-            </button>
-            <div class="avatar" id="topbar-avatar">M</div>
-            <span class="user-label">Mahasiswa</span>
-        </div>
-    </div>
-
-    <!-- CONTENT -->
-    <div class="content">
-
-        <!-- TOP GRID: QR + Rekap -->
+@section('content')
+<!-- TOP GRID: QR + Rekap -->
         <div class="top-grid">
             <!-- QR SCAN CARD -->
             <div class="qr-card">
@@ -407,11 +320,9 @@
                 </div>
             </div>
         </div>
+@endsection
 
-    </div><!-- /content -->
-</div><!-- /main-wrap -->
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+@push('scripts')
 <script>
 const CSRF = document.querySelector('meta[name="csrf-token"]').content;
 let rekapChartInstance = null;
@@ -423,10 +334,10 @@ async function loadProfile() {
         if (!res.ok) return;
         const data = await res.json();
         const profile = data.data || data;
-        document.getElementById('student-info').textContent =
+        if (document.getElementById('student-info')) document.getElementById('student-info').textContent =
             (profile.program_studi || profile.prodi || '') + '  |  NPM ' + (profile.npm || '');
         const initials = (profile.nama || profile.name || 'M').split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
-        document.getElementById('topbar-avatar').textContent = initials;
+        if (document.getElementById('topbar-avatar')) document.getElementById('topbar-avatar').textContent = initials;
         // populate matkul dropdown
         await loadMatkulDropdown();
     } catch (e) { console.error('profile error', e); }
@@ -688,6 +599,6 @@ async function handleLogout() {
     await loadProfile();
     await Promise.all([loadRekap(), loadQrInfo(), loadRiwayat()]);
 })();
+
 </script>
-</body>
-</html>
+@endpush

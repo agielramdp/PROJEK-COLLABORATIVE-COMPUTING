@@ -21,10 +21,15 @@ return new class extends Migration
             }
         }
 
-        if (Schema::hasTable('advisor_reports')) {
-            $col = DB::select("SHOW COLUMNS FROM `advisor_reports` WHERE Field = 'lecturer_id'");
-            if (!empty($col) && str_contains(strtolower($col[0]->Type ?? ''), 'bigint')) {
-                DB::statement("ALTER TABLE `advisor_reports` MODIFY COLUMN `lecturer_id` INT(10) UNSIGNED NOT NULL");
+        if (Schema::hasTable('advisor_reports') && Schema::hasTable('users')) {
+            $userIdCol = DB::select("SHOW COLUMNS FROM `users` WHERE Field = 'id'");
+            $userIdIsBigint = !empty($userIdCol) && str_contains(strtolower($userIdCol[0]->Type ?? ''), 'bigint');
+
+            if (!$userIdIsBigint) {
+                $col = DB::select("SHOW COLUMNS FROM `advisor_reports` WHERE Field = 'lecturer_id'");
+                if (!empty($col) && str_contains(strtolower($col[0]->Type ?? ''), 'bigint')) {
+                    DB::statement("ALTER TABLE `advisor_reports` MODIFY COLUMN `lecturer_id` INT(10) UNSIGNED NOT NULL");
+                }
             }
         }
     }

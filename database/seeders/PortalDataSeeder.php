@@ -114,7 +114,7 @@ class PortalDataSeeder extends Seeder
             AcademicCalendarEvent::create([
                 'academic_year_id' => $activeYear->id,
                 'title'            => 'Bimbingan KRS & Konsultasi Akademik',
-                'event_type'       => 'Akademik',
+                'event_type'       => 'krs',
                 'start_date'       => now()->toDateString(),
                 'end_date'         => now()->addDays(14)->toDateString(),
                 'description'      => 'Periode bimbingan KRS bersama Dosen Pembimbing Akademik',
@@ -123,7 +123,7 @@ class PortalDataSeeder extends Seeder
             AcademicCalendarEvent::create([
                 'academic_year_id' => $activeYear->id,
                 'title'            => 'Periode Ujian Tengah Semester (UTS)',
-                'event_type'       => 'Ujian',
+                'event_type'       => 'uts',
                 'start_date'       => now()->addDays(21)->toDateString(),
                 'end_date'         => now()->addDays(28)->toDateString(),
                 'description'      => 'Pelaksanaan UTS Semester Berjalan',
